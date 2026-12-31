@@ -128,23 +128,91 @@ footer a{color:#fff}
  .hero .logo{order:-1;justify-self:start}.hero .logo img{width:150px}
  .grid,.steps,.spec .g4{grid-template-columns:1fr 1fr}.why .g3{grid-template-columns:1fr}.gk ul{columns:1}section{padding:64px 0}}
 @media(max-width:560px){.grid,.steps,.spec .g4{grid-template-columns:1fr}.brand span{display:none}}
+
+/* hero compacto + precios primero */
+.hero{min-height:auto;padding:104px 0 46px}
+.hero h1{font-size:clamp(34px,5.2vw,68px)}
+.lead{margin:16px 0 22px}
+.hero .logo img{width:min(240px,60vw)}
+.pt{background:var(--navy);color:#fff;padding:54px 0 60px}
+.pt h2{font-size:clamp(34px,5vw,60px);margin-bottom:10px}
+.pt .sub{color:#c9d3f0;margin-bottom:24px;font-size:18px}
+.tw{overflow-x:auto;border-radius:18px}
+table.pt-t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;min-width:520px}
+.pt-t th,.pt-t td{padding:13px 10px;text-align:center;font-size:15px;border-bottom:1px solid #e6e9f2}
+.pt-t th:first-child,.pt-t td:first-child{text-align:left;padding-left:16px;font-weight:700;width:34%}
+.pt-t thead th{background:#0b0c10;color:#fff;font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.03em;border:0}
+.pt-t thead th:last-child{background:var(--orange)}
+.pt-t tr.pr td{background:#fff7ef}
+.pt-t tr.pr td b{display:block;font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:30px;color:var(--orange);line-height:1}
+.pt-t tr.pr td small{display:block;font-size:12px;color:#666;margin-top:3px}
+.pt-t tr:last-child td{border-bottom:0}
+.ck{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#22b455;color:#fff;font-weight:900;font-size:16px;line-height:1}
+.no{color:#b9bfd0;font-size:20px}
+.tx{font-size:13px;font-weight:700;color:#14633a}
+.pt .cta{text-align:center;margin-top:24px}
+.inc{list-style:none;margin:14px 0 0;padding:0;font-size:15px;text-align:left}
+.inc li{padding:4px 0 4px 26px;position:relative}
+.inc li:before{content:"\2713";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#22b455;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.card.top .inc li:before{background:#fff;color:#22b455}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.soc a{background:#1b2036;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid #2c3558}
+.soc a:hover{background:var(--orange);border-color:var(--orange)}
+footer .soc{justify-content:flex-start;margin-top:0}
+@media(max-width:900px){.hero .logo{display:none}.hero .lead{display:none}.hero{padding:92px 0 30px}.pt{padding:40px 0 46px}}
+@media(max-width:560px){.pt-t th,.pt-t td{font-size:13px;padding:11px 5px}.pt-t thead th{font-size:18px}.pt-t tr.pr td b{font-size:24px}.ck{width:24px;height:24px;font-size:14px}.pt-t{min-width:0}}
+
+@media(max-width:900px){.hero .kicker,.hero .btns{display:none}.hero h1{font-size:clamp(26px,7.4vw,40px)}.hero h1 br{display:none}.hero{padding:84px 0 22px}.pt{padding:26px 0 40px}.pt h2{font-size:clamp(30px,8.4vw,44px)}.pt .sub{font-size:16px;margin-bottom:16px}}
+@media(max-width:560px){
+.tw{overflow:visible}
+table.pt-t{table-layout:fixed;min-width:0;width:100%}
+.pt-t th:first-child,.pt-t td:first-child{width:31%;padding-left:10px;font-size:12.5px;line-height:1.25}
+.pt-t th,.pt-t td{padding:10px 3px;font-size:12px}
+.pt-t thead th{font-size:15px;letter-spacing:0}
+.pt-t tr.pr td b{font-size:22px}
+.pt-t tr.pr td small{font-size:10.5px}
+.tx{font-size:11.5px}
+.ck{width:22px;height:22px;font-size:13px}
+}
+
+@media(max-width:560px){.pt-t thead th{font-size:12.5px;padding:12px 1px}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span>META <b>UNO</b></span></a>
 <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav.menu').classList.toggle('open')">☰</button>
 <nav class="menu" onclick="this.classList.remove('open')">
-<a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Método</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
+<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Método</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
 <a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
 </nav></div></header>
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
 <div class="in"><div class="kicker">Temporada 2026/27 · Tecnificación de fútbol base · Beniel</div>
-<h1>Entrenar.<br>Aprender.<br><span>Evolucionar.</span></h1>
+<h1>Entrenar. <br>Aprender. <br><span>Evolucionar.</span></h1>
 <p class="lead">Tecnificación de porteros y jugadores en grupos muy reducidos, con corrección individual en cada sesión.</p>
 <div class="btns"><a class="btn o" href="#contacto">Reserva tu plaza</a><a class="btn g" href="#contacto">Pide una valoración</a></div></div>
 <div class="logo"><img src="logo.webp" alt="Escudo de Meta Uno"></div>
 </div></div>
+<section class="pt" id="precios"><div class="wrap">
+<h2>Precios y <em>qué incluye</em></h2>
+<p class="sub">Una sesión semanal de 75 minutos. Mismos precios para jugadores y para porteros.</p>
+<div class="tw"><table class="pt-t">
+<thead><tr><th></th><th>Grupal</th><th>Dúo</th><th>Individual</th></tr></thead>
+<tbody>
+<tr class="pr"><td>Precio</td><td><b>11 €</b><small>/sesión<br>44 €/mes</small></td><td><b>25 €</b><small>/sesión<br>por niño</small></td><td><b>35 €</b><small>/sesión</small></td></tr>
+<tr><td>Tamaño del grupo</td><td><span class="tx">6-8 jugadores<br>4-6 porteros</span></td><td><span class="tx">2 niños</span></td><td><span class="tx">1 niño</span></td></tr>
+<tr><td>Sesión de 75 min semanal</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Corrección técnica individual</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Planificación por ciclos</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Valoración inicial</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Objetivos propios</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Análisis de vídeo puntual</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Informe trimestral</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
+<tr><td>Feedback a la familia</td><td><span class="tx">General</span></td><td><span class="tx">Periódico</span></td><td><span class="tx">Periódico</span></td></tr>
+<tr><td>Sesión adaptada a su perfil</td><td><span class="no">&ndash;</span></td><td><span class="tx">Parcial</span></td><td><span class="tx">Total</span></td></tr>
+</tbody></table></div>
+<div class="cta"><a class="btn o" href="#contacto">Reserva tu plaza</a></div>
+</div></section>
 <div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a viernes por la tarde</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
 
 <section class="about" id="quienes"><div class="wrap">
@@ -176,15 +244,15 @@ footer a{color:#fff}
 <p class="sub">Una sesión semanal de 75 minutos. Tres formas de entrenar, para jugadores y para porteros.</p>
 <h3 class="grp">Jugadores</h3>
 <div class="grid">
-<div class="card"><h3>Grupal</h3><div class="m">De 6 a 8 jugadores</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Tecnificación en grupo muy reducido con corrección individual.</p></div>
-<div class="card"><h3>Dúo</h3><div class="m">2 jugadores</div><div class="p">25 €<small> /sesión</small></div><p>Por jugador. Unos 100 € al mes. Ritmo propio y trabajo en pareja.</p></div>
-<div class="card top"><h3>Individual</h3><div class="m">1 jugador</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Atención personal y plan de mejora a medida.</p></div>
+<div class="card"><h3>Grupal</h3><div class="m">De 6 a 8 jugadores</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Tecnificación en grupo muy reducido con corrección individual.</p><ul class="inc"><li>Sesión de 75 min a la semana</li><li>Grupo muy reducido</li><li>Corrección técnica individual</li><li>Planificación por ciclos</li><li>Valoración inicial</li><li>Feedback general a la familia</li></ul></div>
+<div class="card"><h3>Dúo</h3><div class="m">2 jugadores</div><div class="p">25 €<small> /sesión</small></div><p>Por jugador. Unos 100 € al mes. Ritmo propio y trabajo en pareja.</p><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por jugador</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></div>
+<div class="card top"><h3>Individual</h3><div class="m">1 jugador</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Atención personal y plan de mejora a medida.</p><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva durante toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></div>
 </div>
 <h3 class="grp">Porteros</h3>
 <div class="grid">
-<div class="card"><h3>Grupal</h3><div class="m">De 4 a 6 porteros</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Programa propio de porteros, por edad y nivel.</p></div>
-<div class="card"><h3>Dúo</h3><div class="m">2 porteros</div><div class="p">25 €<small> /sesión</small></div><p>Por portero. Unos 100 € al mes. Trabajo técnico específico en pareja.</p></div>
-<div class="card top"><h3>Individual</h3><div class="m">1 portero</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Entrenamiento uno a uno con corrección continua.</p></div>
+<div class="card"><h3>Grupal</h3><div class="m">De 4 a 6 porteros</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Programa propio de porteros, por edad y nivel.</p><ul class="inc"><li>Sesión de 75 min a la semana</li><li>Grupo muy reducido</li><li>Corrección técnica individual</li><li>Planificación por ciclos</li><li>Valoración inicial</li><li>Feedback general a la familia</li></ul></div>
+<div class="card"><h3>Dúo</h3><div class="m">2 porteros</div><div class="p">25 €<small> /sesión</small></div><p>Por portero. Unos 100 € al mes. Trabajo técnico específico en pareja.</p><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por jugador</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></div>
+<div class="card top"><h3>Individual</h3><div class="m">1 portero</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Entrenamiento uno a uno con corrección continua.</p><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva durante toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></div>
 </div>
 <p class="note">Sesiones de 75 minutos, una a la semana. Entrenamientos de puertas abiertas gratuitos para conocer la metodología: pregúntanos por las fechas.</p>
 </div></section>
@@ -231,7 +299,7 @@ footer a{color:#fff}
 <div class="info"><h2>Reserva tu <em>plaza</em></h2><p>Cuéntanos la edad y la posición de tu hijo o hija y te proponemos el grupo más adecuado.</p>
 <p><strong>WhatsApp:</strong> <a href="https://wa.me/34612248481" rel="noopener">612 248 481</a></p>
 <p><strong>Email:</strong> <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></p>
-<p><strong>Instagram:</strong> <a href="https://www.instagram.com/metaunoacademy" rel="noopener">@metaunoacademy</a></p>
+<p><strong>Síguenos:</strong></p><div class="soc"><a href="https://www.instagram.com/metaunoacademy" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@metaunoacademy" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@MetaUnoAcademy" rel="noopener" target="_blank">YouTube</a><a href="https://www.facebook.com/share/1CZkzETe3m/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></div>
 <p><strong>Campo:</strong> Cristian Portugués "Portu", Beniel (Murcia)</p></div>
 <form id="reserva" action="#" method="get">
 <label for="n">Nombre del padre, madre o tutor</label><input id="n" name="Tutor" required autocomplete="name">
@@ -249,7 +317,7 @@ footer a{color:#fff}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>Asociación Deportiva Meta Uno · CIF G26600692<br>Beniel (Murcia) · <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></span><span>Entrenar. Aprender. Evolucionar.</span></div></footer>
+<footer><div class="wrap"><span>Asociación Deportiva Meta Uno · CIF G26600692<br>Beniel (Murcia) · <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></span><span>Entrenar. Aprender. Evolucionar.</span><div class="soc"><a href="https://www.instagram.com/metaunoacademy" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@metaunoacademy" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@MetaUnoAcademy" rel="noopener" target="_blank">YouTube</a><a href="https://www.facebook.com/share/1CZkzETe3m/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></div></div></footer>
 <a class="fwa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener" aria-label="WhatsApp">💬</a>
 <script>
 (function(){
