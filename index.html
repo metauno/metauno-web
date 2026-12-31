@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Meta Uno · Tecnificación de fútbol base y porteros en Beniel (Murcia)</title>
+<meta name="description" content="Meta Uno: tecnificación de porteros y jugadores de fútbol base en grupos muy reducidos, con corrección individual. Beniel (Murcia).">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Meta Uno · Entrenar. Aprender. Evolucionar.">
+<meta property="og:description" content="Tecnificación de porteros y jugadores en grupos muy reducidos. Beniel (Murcia).">
+<meta property="og:image" content="https://metauno.es/logo.webp">
+<style>
+:root{--ink:#0b0c10;--navy:#12275f;--blue:#1e3f9e;--orange:#f27a14;--cream:#f6f4ef;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--w);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;overflow-wrap:break-word;word-break:normal}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,12,16,.92);backdrop-filter:blur(8px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:22px;letter-spacing:.04em}
+.brand img{height:44px;width:auto}
+.brand b{color:var(--orange);font-weight:400}
+nav.menu{display:flex;gap:22px;align-items:center}
+nav.menu a{color:#e8ecfa;text-decoration:none;font-weight:600;font-size:15px}
+nav.menu a:hover{color:var(--orange)}
+.wa{background:#25d366;color:#06310f!important;padding:9px 16px;border-radius:999px;font-weight:800!important}
+.burger{display:none;background:none;border:0;color:#fff;font-size:30px;width:auto;padding:4px 8px;cursor:pointer}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(160deg,#07080c 0%,#0e1a45 62%,#1e3f9e 120%);color:#fff;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px)}
+.hero:after{content:"";position:absolute;right:-30%;top:-20%;width:62%;height:140%;background:linear-gradient(115deg,transparent 40%,var(--orange) 40.2%,var(--orange) 43%,transparent 43.2%,transparent 47%,rgba(242,122,20,.55) 47.2%,rgba(242,122,20,.55) 48.4%,transparent 48.6%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.hero .wrap>*{min-width:0}
+.kicker{color:var(--orange);font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6.6vw,92px)}
+.hero h1 span{color:var(--orange)}
+.lead{font-size:clamp(18px,2.2vw,23px);max-width:100%;margin:26px 0 34px;color:#dfe5f7;overflow-wrap:break-word}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:16px 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px;transition:transform .2s,background .2s}
+.btn.o{background:var(--orange);color:#fff}.btn.o:hover{transform:translateY(-3px);background:#ff8d2b}
+.btn.g{border:2px solid #fff;color:#fff}.btn.g:hover{background:#fff;color:var(--ink)}
+.hero .logo{justify-self:center}
+.hero .logo img{width:min(340px,70vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.in{animation:up .9s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.in,.hero .logo img{animation:none}html{scroll-behavior:auto}}
+.strip{background:var(--orange);color:#fff;padding:16px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:center;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;text-align:center}
+section{padding:90px 0}
+h2{font-size:clamp(36px,6vw,80px);margin-bottom:18px}
+h2 em{font-style:normal;color:var(--orange)}
+.sub{font-size:19px;max-width:660px;color:#444;margin-bottom:44px}
+.about{background:var(--cream)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about p{font-size:20px;margin-bottom:18px}
+.hl{display:grid;gap:18px}
+.hl div{background:#fff;border-left:7px solid var(--orange);padding:22px 24px;border-radius:0 16px 16px 0;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.hl h3{font-size:28px;color:var(--navy);margin-bottom:6px}
+.spec .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.spec .it{border:2px solid #e8e8ee;border-radius:18px;padding:24px 20px;transition:.25s}
+.spec .it:hover{border-color:var(--orange);transform:translateY(-6px)}
+.spec .ic{font-size:34px;margin-bottom:8px}
+.spec h3{font-size:26px;color:var(--navy);margin-bottom:6px}
+.spec p{font-size:15px;color:#444}
+.progs{background:var(--navy);color:#fff}
+.progs .sub{color:#c9d3f0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.grp{font-size:clamp(28px,4vw,40px);color:var(--orange);margin:10px 0 16px}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-8px)}
+.card.top{background:var(--orange);color:#fff}
+.card h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
+.card .p{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:38px;color:var(--orange);margin:6px 0 12px}
+.card .p small{font-size:16px}
+.card.top .p{color:#fff}
+.card .m{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;opacity:.75}
+.note{margin-top:22px;color:#c9d3f0;font-size:15px}
+.gk{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.gk ul{list-style:none;columns:2;gap:24px}
+.gk li{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid #e5e5e5;break-inside:avoid}
+.gk li:before{content:"";position:absolute;left:0;top:19px;width:16px;height:16px;border-radius:50%;background:var(--orange)}
+.big{background:var(--ink);color:#fff;border-radius:24px;padding:44px 36px}
+.big .d{font-size:clamp(34px,5.2vw,72px)}
+.big .d b{color:var(--orange);font-weight:400}
+.why{background:var(--ink);color:#fff}
+.why .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why .it{background:#171a24;border-radius:18px;padding:26px}
+.why .it .n{font-family:Impact,sans-serif;color:var(--orange);font-size:48px}
+.why h3{font-size:26px;margin:4px 0 6px}
+.why p{color:#c3c9dd;font-size:15px}
+.method{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps div{background:#fff;border-radius:16px;padding:26px 22px;counter-increment:s;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.steps div:before{content:"0" counter(s);font-family:Impact,sans-serif;font-size:44px;color:var(--orange);display:block;margin-bottom:6px}
+.steps h3{font-size:clamp(20px,2vw,26px);color:var(--navy);margin-bottom:6px}
+.faq details{border-bottom:2px solid #e9e9e9;padding:20px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary:after{content:"+";color:var(--orange);font-size:28px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:10px;color:#444;max-width:760px}
+.partners{background:var(--cream);padding:56px 0;text-align:center}
+.partners .row{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;margin-top:16px;font-weight:800;color:var(--navy);font-size:20px}
+.partners a.sp{display:inline-block;margin-top:20px;color:var(--blue);font-weight:700}
+.contact{background:linear-gradient(160deg,#07080c,#12275f);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact .wrap>*{min-width:0}
+.contact a{color:var(--orange);font-weight:700}
+.contact .info p{margin:10px 0;font-size:18px}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:30px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input:not([type=checkbox]),textarea,select{width:100%;font:inherit;padding:14px;border:2px solid #d9dbe3;border-radius:12px;margin-bottom:16px;background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;margin-bottom:14px;color:#333}
+.chk input{margin-top:3px;flex:none;width:18px;height:18px}
+button.send{width:100%;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:18px;cursor:pointer}
+button.send:hover{background:#d96608}
+.legal{font-size:12px;color:#666;margin-top:12px}
+footer{background:#07080c;color:#aab2c8;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer a{color:#fff}
+.fwa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#06310f;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+@media(max-width:900px){
+ nav.menu{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0c10;flex-direction:column;padding:18px 22px;gap:16px;align-items:flex-start}
+ nav.menu.open{display:flex}.burger{display:block}
+ .hero .wrap,.about .wrap,.gk,.contact .wrap{grid-template-columns:1fr}
+ .hero .logo{order:-1;justify-self:start}.hero .logo img{width:150px}
+ .grid,.steps,.spec .g4{grid-template-columns:1fr 1fr}.why .g3{grid-template-columns:1fr}.gk ul{columns:1}section{padding:64px 0}}
+@media(max-width:560px){.grid,.steps,.spec .g4{grid-template-columns:1fr}.brand span{display:none}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span>META <b>UNO</b></span></a>
+<button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav.menu').classList.toggle('open')">☰</button>
+<nav class="menu" onclick="this.classList.remove('open')">
+<a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Método</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
+<a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
+</nav></div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+<div class="in"><div class="kicker">Temporada 2026/27 · Tecnificación de fútbol base · Beniel</div>
+<h1>Entrenar.<br>Aprender.<br><span>Evolucionar.</span></h1>
+<p class="lead">Tecnificación de porteros y jugadores en grupos muy reducidos, con corrección individual en cada sesión.</p>
+<div class="btns"><a class="btn o" href="#contacto">Reserva tu plaza</a><a class="btn g" href="#contacto">Pide una valoración</a></div></div>
+<div class="logo"><img src="logo.webp" alt="Escudo de Meta Uno"></div>
+</div></div>
+<div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a viernes por la tarde</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
+
+<section class="about" id="quienes"><div class="wrap">
+<div><h2>Aquí no eres <em>uno más</em></h2>
+<p>Meta Uno es una asociación deportiva sin ánimo de lucro de Beniel dedicada a la formación y tecnificación de porteros y jugadores de fútbol base.</p>
+<p>Complementamos el trabajo del club con grupos reducidos, alta participación y corrección técnica individual, en un entorno respetuoso, seguro e inclusivo.</p></div>
+<div class="hl">
+<div><h3>Grupos muy reducidos</h3><p>Más acciones útiles por jugador y menos tiempos de espera.</p></div>
+<div><h3>Corrección individual</h3><p>Consignas breves y concretas que se aplican en la siguiente repetición.</p></div>
+<div><h3>Del entrenamiento al partido</h3><p>Entrenamos para que la mejora aparezca en el juego real.</p></div>
+</div></div></section>
+
+<section class="spec" id="especialidades"><div class="wrap">
+<h2>Lo que <em>trabajamos</em></h2>
+<p class="sub">Cada sesión tiene un objetivo claro y se adapta a la edad y al nivel de cada jugador.</p>
+<div class="g4">
+<div class="it"><div class="ic">🧤</div><h3>Porteros</h3><p>Programa específico en grupos de 4 a 6 porteros.</p></div>
+<div class="it"><div class="ic">⚽</div><h3>Técnica individual</h3><p>Control, pase, conducción y finalización con corrección personal.</p></div>
+<div class="it"><div class="ic">🧠</div><h3>Toma de decisiones</h3><p>Situaciones reales de juego: mirar, decidir y ejecutar.</p></div>
+<div class="it"><div class="ic">🏃</div><h3>Coordinación y movilidad</h3><p>Base motriz, agilidad y cambios de dirección con balón.</p></div>
+<div class="it"><div class="ic">🤝</div><h3>Duelos y dominio</h3><p>Protección del balón, 1x1 y superioridades reducidas.</p></div>
+<div class="it"><div class="ic">📹</div><h3>Análisis en vídeo</h3><p>Revisamos las acciones clave para que cada jugador vea su mejora.</p></div>
+<div class="it"><div class="ic">🌱</div><h3>Fundamentos</h3><p>Base técnica sólida y disfrute del fútbol desde pequeños.</p></div>
+<div class="it"><div class="ic">💙</div><h3>Inclusión</h3><p>Entrenamientos adaptados para que todos puedan participar.</p></div>
+</div></div></section>
+
+<section class="progs" id="programas"><div class="wrap">
+<h2>Elige tu <em>modalidad</em></h2>
+<p class="sub">Una sesión semanal de 75 minutos. Tres formas de entrenar, para jugadores y para porteros.</p>
+<h3 class="grp">Jugadores</h3>
+<div class="grid">
+<div class="card"><h3>Grupal</h3><div class="m">De 6 a 8 jugadores</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Tecnificación en grupo muy reducido con corrección individual.</p></div>
+<div class="card"><h3>Dúo</h3><div class="m">2 jugadores</div><div class="p">25 €<small> /sesión</small></div><p>Por jugador. Unos 100 € al mes. Ritmo propio y trabajo en pareja.</p></div>
+<div class="card top"><h3>Individual</h3><div class="m">1 jugador</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Atención personal y plan de mejora a medida.</p></div>
+</div>
+<h3 class="grp">Porteros</h3>
+<div class="grid">
+<div class="card"><h3>Grupal</h3><div class="m">De 4 a 6 porteros</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Programa propio de porteros, por edad y nivel.</p></div>
+<div class="card"><h3>Dúo</h3><div class="m">2 porteros</div><div class="p">25 €<small> /sesión</small></div><p>Por portero. Unos 100 € al mes. Trabajo técnico específico en pareja.</p></div>
+<div class="card top"><h3>Individual</h3><div class="m">1 portero</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Entrenamiento uno a uno con corrección continua.</p></div>
+</div>
+<p class="note">Sesiones de 75 minutos, una a la semana. Entrenamientos de puertas abiertas gratuitos para conocer la metodología: pregúntanos por las fechas.</p>
+</div></section>
+
+<section id="porteros"><div class="wrap gk">
+<div class="big"><div class="d">Porteros<br><b>con programa propio</b></div><p style="margin-top:18px;color:#c9d3f0">Grupos de 4 a 6 porteros, organizados por edad, nivel y necesidades técnicas. También en dúo e individual.</p></div>
+<div><h2 style="font-size:clamp(34px,5vw,58px)">Qué <em>entrenamos</em></h2>
+<ul><li>Posición base y desplazamientos</li><li>Blocaje frontal, lateral y a distintas alturas</li><li>Caídas, estiradas y desvíos</li><li>Balones aéreos</li><li>1x1 y reducción de espacio</li><li>Juego con pies</li><li>Segunda acción y rechaces</li><li>Comunicación y toma de decisiones</li></ul></div>
+</div></section>
+
+<section class="why" id="por-que"><div class="wrap">
+<h2>Por qué <em>Meta Uno</em></h2>
+<div class="g3">
+<div class="it"><div class="n">01</div><h3>Atención real</h3><p>Pocos jugadores por entrenador: nadie pasa desapercibido.</p></div>
+<div class="it"><div class="n">02</div><h3>Método claro</h3><p>Observar, definir, entrenar, comprobar y reajustar en cada ciclo.</p></div>
+<div class="it"><div class="n">03</div><h3>Cercanía con las familias</h3><p>Comunicación directa y seguimiento de la evolución de cada jugador.</p></div>
+</div>
+<div class="btns" style="margin-top:34px"><a class="btn o" href="#contacto">Quiero información</a></div>
+</div></section>
+
+<section class="method" id="metodo"><div class="wrap">
+<h2>Nuestro <em>método</em></h2>
+<p class="sub">Observar, definir, entrenar, comprobar y reajustar. Cada ciclo sigue esta lógica.</p>
+<div class="steps">
+<div><h3>Alta densidad</h3><p>Muchas acciones significativas por jugador y pocos tiempos de espera.</p></div>
+<div><h3>Corrección útil</h3><p>Consignas breves y aplicables en la siguiente repetición.</p></div>
+<div><h3>Variabilidad</h3><p>Cambiamos distancias, ángulos, velocidades y oposición.</p></div>
+<div><h3>Transferencia</h3><p>El criterio final: que la mejora aparezca en el juego real.</p></div>
+</div></div></section>
+
+<section class="faq" id="faq"><div class="wrap"><h2>Preguntas <em>frecuentes</em></h2>
+<details><summary>¿Sustituye al entrenamiento de mi club?</summary><p>No. Meta Uno es un complemento formativo y respeta los compromisos y cargas de cada jugador con su equipo.</p></details>
+<details><summary>¿Dónde se entrena?</summary><p>En el campo de fútbol Cristian Portugués "Portu", en Beniel (Murcia).</p></details>
+<details><summary>¿Cómo se asigna el grupo?</summary><p>Por nivel, edad y necesidades de desarrollo, tras observar al jugador.</p></details>
+<details><summary>¿Se admiten niños y niñas con TEA u otras necesidades?</summary><p>Sí. Adaptamos los entrenamientos cuando es necesario para que todos participen.</p></details>
+<details><summary>¿Cómo me inscribo?</summary><p>Rellena el formulario de abajo o escríbenos por WhatsApp. Te proponemos el grupo más adecuado y te explicamos los siguientes pasos.</p></details>
+</div></section>
+
+<div class="partners"><div class="wrap"><h2 style="font-size:clamp(28px,4vw,44px)">Nos <em>acompañan</em></h2>
+<div class="row"><span>HO Soccer</span></div>
+<a class="sp" href="#contacto">¿Quieres patrocinar a Meta Uno? Escríbenos</a></div></div>
+
+<section class="contact" id="contacto"><div class="wrap">
+<div class="info"><h2>Reserva tu <em>plaza</em></h2><p>Cuéntanos la edad y la posición de tu hijo o hija y te proponemos el grupo más adecuado.</p>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/34612248481" rel="noopener">612 248 481</a></p>
+<p><strong>Email:</strong> <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></p>
+<p><strong>Instagram:</strong> <a href="https://www.instagram.com/metaunoacademy" rel="noopener">@metaunoacademy</a></p>
+<p><strong>Campo:</strong> Cristian Portugués "Portu", Beniel (Murcia)</p></div>
+<form action="https://formsubmit.co/contacto@metauno.es" method="POST">
+<input type="hidden" name="_subject" value="Nueva solicitud desde metauno.es">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label for="n">Nombre del padre, madre o tutor</label><input id="n" name="Tutor" required autocomplete="name">
+<label for="t">Teléfono</label><input id="t" name="Telefono" type="tel" required autocomplete="tel">
+<label for="e">Email</label><input id="e" name="Email" type="email" required autocomplete="email">
+<label for="j">Nombre y año de nacimiento del jugador</label><input id="j" name="Jugador" required>
+<label for="mo">Modalidad que te interesa</label><select id="mo" name="Modalidad"><option>Grupal</option><option>Dúo</option><option>Individual</option><option>Aún no lo sé</option></select>
+<label for="p">Posición</label><select id="p" name="Posicion"><option>Jugador de campo</option><option>Portero</option><option>Aún no lo sé</option></select>
+<label for="m">Mensaje (club actual, objetivos…)</label><textarea id="m" name="Mensaje"></textarea>
+<label class="chk"><input type="checkbox" name="Acepta_privacidad" required> He leído y acepto el tratamiento de mis datos para gestionar esta solicitud.</label>
+<button class="send" type="submit">Enviar solicitud</button>
+<p class="legal"><strong>Responsable:</strong> Asociación Deportiva Meta Uno (CIF G26600692), Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel. <strong>Finalidad:</strong> atender tu solicitud de información o inscripción. <strong>Derechos:</strong> acceso, rectificación y supresión en contacto@metauno.es.</p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Asociación Deportiva Meta Uno · CIF G26600692<br>Beniel (Murcia) · <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></span><span>Entrenar. Aprender. Evolucionar.</span></div></footer>
+<a class="fwa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener" aria-label="WhatsApp">💬</a>
+</body></html>
