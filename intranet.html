@@ -254,7 +254,7 @@ function readFicha(pre,pid,isNew){
 function printFicha(P,F){
  var w=window.open('','_blank');if(!w){toast('Permite las ventanas emergentes para ver la copia');return}
  var r=function(l,v){return '<tr><td style="padding:4px 10px 4px 0;color:#555;vertical-align:top">'+l+'</td><td><b>'+esc(v||'—')+'</b></td></tr>'};
- w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha '+esc(P.full_name)+'</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:20px auto;padding:0 16px;line-height:1.45">'+
+ w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha '+esc(P.full_name)+'</title><style>@media print{.np{display:none}body{margin:0 auto!important}h3{break-after:avoid;margin-top:14px}ul,table,p{break-inside:avoid}}</style></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:20px auto;padding:0 16px;line-height:1.45">'+
  '<h2 style="margin:0">Meta Uno Academy · Ficha de inscripción</h2><p style="color:#555;margin:4px 0 16px">Asociación Deportiva Meta Uno · CIF G26600692 · Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel</p>'+
  '<h3>Alumno/a</h3><table>'+r('Nombre',P.full_name)+r('Nacimiento',fdate(P.birth_date))+r('Posición',P.posicion)+r('Club',P.club)+r('Día solicitado',P.dia_solicitado)+r('Modalidad',F.modalidad)+r('Talla',F.talla)+'</table>'+
  '<h3>Padre, madre o tutor legal</h3><table>'+r('Nombre',F.tutor_nombre)+r('DNI',F.tutor_dni)+r('Teléfono',F.tutor_tel)+r('Email',F.tutor_email)+'</table>'+
@@ -262,7 +262,7 @@ function printFicha(P,F){
  '<h3>Consentimientos</h3><ul><li>Patria potestad declarada: '+(F.patria_potestad?'Sí':'No')+'</li><li>Consentimiento explícito para datos de salud: '+(F.consentimiento_salud?'Sí':'No')+'</li><li>Autorización de asistencia médica en emergencia: '+(F.autoriza_emergencia?'Sí':'No')+'</li><li>Derechos de imagen: <b>'+esc(IMG[F.derechos_imagen]||'—')+'</b></li>'+(F.acuerdo_mayor14?'<li>El alumno/a, mayor de 14 años, está informado/a y de acuerdo.</li>':'')+'<li>Código Meta Uno y política de privacidad aceptados: '+(F.acepta_normas?'Sí':'No')+'</li></ul>'+
  '<p><b>Firma (nombre escrito):</b> '+esc(F.firma)+'<br><b>Fecha de firma:</b> '+fdate(F.firmado_en)+(F.updated_at?' · última actualización: '+fdate(F.updated_at):'')+'<br><span style="color:#555">Versión del texto: '+esc(F.version_texto||'')+'</span></p>'+
  '<p style="font-size:12px;color:#555">Tratamos estos datos según la política de privacidad disponible en metauno.es/privacidad.html. Derechos y retirada del consentimiento: contacto@metauno.es.</p>'+
- '<p style="margin-top:20px"><button onclick="window.print()" style="padding:10px 16px">Imprimir / guardar como PDF</button></p></body></html>');
+ '<p class="np" style="margin-top:20px"><button onclick="window.print()" style="padding:10px 16px">Imprimir / guardar como PDF</button></p></body></html>');
  w.document.close();
 }
 function newPlayer(){
