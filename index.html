@@ -21,10 +21,13 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:22px;letter-spacing:.04em}
 .brand img{height:72px;width:auto;margin:-2px 0}
 .brand b{color:var(--orange);font-weight:400}
-nav.menu{display:flex;gap:22px;align-items:center}
+nav.menu{display:flex;gap:16px;align-items:center}
 nav.menu a{color:#e8ecfa;text-decoration:none;font-weight:600;font-size:15px}
 nav.menu a:hover{color:var(--orange)}
 .wa{background:#25d366;color:#06310f!important;padding:9px 16px;border-radius:999px;font-weight:800!important}
+.fam{flex:0 0 auto;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap;line-height:1.1;text-align:center}
+.fam:hover{background:#ff8d2e}
+@media(max-width:900px){.fam{margin-left:auto;font-size:12px;padding:7px 10px}.fam span{display:block}.burger{order:3}}
 .burger{display:none;background:none;border:0;color:#fff;font-size:30px;width:auto;padding:4px 8px;cursor:pointer}
 .hero{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(160deg,#07080c 0%,#0e1a45 62%,#1e3f9e 120%);color:#fff;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px)}
@@ -229,7 +232,7 @@ header.top .wrap{max-width:1280px}
 <nav class="menu" onclick="this.classList.remove('open')">
 <a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
 <a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
-</nav></div></header>
+</nav><a class="fam" href="intranet.html">🔒 <span>Acceso</span> familias</a></div></header>
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
@@ -258,7 +261,7 @@ header.top .wrap{max-width:1280px}
 </tbody></table></div>
 <div class="cta"><a class="btn o" href="#contacto">Reserva tu plaza</a></div>
 </div></section>
-<div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a viernes por la tarde</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
+<div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a jueves · 16:15 a 17:30</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
 
 <section class="about" id="quienes"><div class="wrap">
 <div><h2>Aquí no eres <em>uno más</em></h2>
