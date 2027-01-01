@@ -311,7 +311,7 @@ function drawPlayer(P,EV,NT,GD,FI){
   '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="dT" type="checkbox" style="width:auto"'+(P.prueba?' checked':'')+'> Clase de prueba</label>'+
   '<button class="full" type="submit">Guardar datos</button></form></div>';
   h+='<div class="card"><h3>Ficha de inscripción y derechos de imagen</h3>'+(FI?'<p class="muted">Firmada el '+fdate(FI.firmado_en)+(FI.updated_at&&String(FI.updated_at).slice(0,10)!==String(FI.firmado_en).slice(0,10)?' · actualizada el '+fdate(FI.updated_at):'')+'. Derechos de imagen: <b>'+esc(IMG[FI.derechos_imagen]||'—')+'</b></p>':'<p class="muted"><b>Falta la ficha de inscripción.</b> Rellénala para completar el alta.</p>')+
-  (FI?'<p><button type="button" class="sec sm" id="prFicha">Ver / imprimir copia</button></p>':'')+'<form id="fFicha">'+fichaFields(FI,'f_')+'<button class="full" type="submit">'+(FI?'Guardar cambios de la ficha':'Guardar ficha')+'</button></form><p class="legal">Para pedir la baja o que borremos los datos, escribe a contacto@metauno.es.</p></div>';}
+  (FI?'<p><button type="button" class="sec sm" id="prFicha">Ver / imprimir copia</button></p>':'')+'<form id="fFicha">'+fichaFields(FI,'f_')+'<button class="full" type="submit">'+(FI?'Guardar cambios de la ficha':'Guardar ficha')+'</button>'+(FI?'<button type="button" class="sec full" id="prFicha2" style="margin-top:10px">Ver / imprimir copia</button>':'')+'</form><p class="legal">Para pedir la baja o que borremos los datos, escribe a contacto@metauno.es.</p></div>';}
  if(st){
   h+='<div class="card"><h3>Familias con acceso</h3><p class="muted">Correos de los padres o tutores que pueden ver esta ficha.</p>'+
   GD.map(function(g){return '<div class="row sp" style="margin:6px 0"><span>'+esc(g.email)+'</span><button class="del" data-g="'+esc(g.id)+'">Quitar</button></div>'}).join('')+
@@ -342,9 +342,10 @@ function drawPlayer(P,EV,NT,GD,FI){
  $('#fileP').onchange=function(){var f=this.files[0];if(f)uploadPhoto(P,f)};
  $('#fData').onsubmit=function(e){e.preventDefault();
   sb.from('players').update({full_name:$('#dN').value.trim(),birth_date:$('#dB').value||null,posicion:$('#dP').value||null,club:$('#dC').value.trim()||null,dia_solicitado:$('#dD').value||null,prueba:$('#dT').checked}).eq('id',P.id).then(function(r){if(r.error)throw r.error;toast('Datos guardados');viewPlayer(P.id)}).catch(fail)};
- if(FI)$('#prFicha').onclick=function(){printFicha(P,FI)};
+ if(FI){$('#prFicha').onclick=$('#prFicha2').onclick=function(){printFicha(P,FI)}}
+ if(window._goPrint){window._goPrint=0;var b2=$('#prFicha2');if(b2)setTimeout(function(){b2.scrollIntoView({block:'center'})},200)}
  $('#fFicha').onsubmit=function(e){e.preventDefault();
-  sb.from('inscripciones').upsert(readFicha('f_',P.id,!FI),{onConflict:'player_id'}).then(function(r){if(r.error)throw r.error;toast('Ficha guardada');viewPlayer(P.id)}).catch(fail)};
+  sb.from('inscripciones').upsert(readFicha('f_',P.id,!FI),{onConflict:'player_id'}).then(function(r){if(r.error)throw r.error;toast('Ficha guardada. Pulsa «Ver / imprimir copia»');window._goPrint=1;viewPlayer(P.id)}).catch(fail)};
  if(!st)return;
  $('#fG').onsubmit=function(e){e.preventDefault();
   sb.from('guardians').insert({player_id:P.id,email:$('#gE').value.trim().toLowerCase()}).then(function(r){if(r.error)throw r.error;viewPlayer(P.id)}).catch(fail)};
