@@ -225,12 +225,40 @@ header.top .wrap{max-width:1280px}
 @media(max-width:900px){.hero .lead{display:none!important}.hero:after{opacity:.3}.hero{padding-bottom:26px}}
 
 @media(min-width:901px) and (max-width:1240px){:root{--B:28px}nav.menu{gap:11px}nav.menu a{font-size:13px}.wa{padding:8px 12px}.brand img{height:60px}}
+
+/* v3: web más corta y limpia */
+section{padding:54px 0}
+h2{margin-bottom:12px}
+.sub{font-size:16px;margin-bottom:26px}
+.about p{font-size:16px;margin-bottom:12px}
+.hl{gap:12px}.hl div{padding:16px 18px}.hl h3{font-size:22px;margin-bottom:4px}.hl p{font-size:14.5px}
+.about .wrap{gap:32px}
+.spec .g4{gap:10px}.spec .it{padding:14px 14px;border-radius:14px}.spec .ic{font-size:24px;margin-bottom:4px}.spec h3{font-size:20px;margin-bottom:3px}.spec p{font-size:13.5px;line-height:1.4}
+.gk{gap:28px}.big{padding:28px 24px}.gk li{padding:8px 0 8px 26px;font-size:15px}.gk li:before{top:14px;width:13px;height:13px}
+.method .steps{gap:10px}.steps div{padding:16px 16px}.steps div:before{font-size:30px;margin-bottom:2px}.steps h3{font-size:19px}.steps p{font-size:14px;line-height:1.4}
+.faq summary{font-size:17px}.faq details{padding:14px 0}.faq p{font-size:15px}
+.partners{padding:34px 0}
+.insc .info p{font-size:15px}.contact .info p{font-size:15px}
+.tabhint{color:#c9d3f0;font-size:13px;text-align:center;margin:16px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.tabs details{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;border:2px solid transparent}
+.tabs details[open]{border-color:var(--orange)}
+.tabs summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;gap:2px;position:relative;padding-right:32px}
+.tabs summary::-webkit-details-marker{display:none}
+.tabs summary span{font-family:Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
+.tabs summary em{font-style:normal;font-size:12.5px;color:#666;font-weight:700}
+.tabs summary:after{content:"+";position:absolute;right:12px;top:10px;color:var(--orange);font-size:26px;font-weight:700;line-height:1}
+.tabs details[open] summary:after{content:"\2013"}
+.tabs .inc{margin:0;padding:2px 14px 14px;font-size:14px}
+@media(max-width:700px){.tabs{grid-template-columns:1fr}.tabs summary{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}}
+@media(max-width:900px){section{padding:38px 0}.spec .g4,.steps{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.spec .g4{grid-template-columns:1fr 1fr!important}.spec p{font-size:12.5px}.spec h3{font-size:17px}.steps{grid-template-columns:1fr 1fr!important}.steps div{padding:12px 12px}.steps div:before{font-size:24px}.steps h3{font-size:16px}.steps p{font-size:12.5px}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span class="bn"><i>META <b>UNO</b> <em>ACADEMY</em></i></span></a>
 <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav.menu').classList.toggle('open')">☰</button>
 <nav class="menu" onclick="this.classList.remove('open')">
-<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
+<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
 <a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
 </nav><a class="fam" href="intranet.html">🔒 <span>Acceso</span> familias</a></div></header>
 
@@ -249,16 +277,13 @@ header.top .wrap{max-width:1280px}
 <tbody>
 <tr class="pr"><td>Precio</td><td><b>11 €</b><small>/sesión<br>44 €/mes</small></td><td><b>25 €</b><small>/sesión<br>por niño</small></td><td><b>35 €</b><small>/sesión</small></td></tr>
 <tr><td>Tamaño del grupo</td><td><span class="tx">6-8 jugadores<br>4-6 porteros</span></td><td><span class="tx">2 niños</span></td><td><span class="tx">1 niño</span></td></tr>
-<tr><td>Sesión de 75 min semanal</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Corrección técnica individual</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Planificación por ciclos</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Valoración inicial</td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Objetivos propios</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Análisis de vídeo puntual</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Informe trimestral</td><td><span class="no">&ndash;</span></td><td><span class="ck">&#10003;</span></td><td><span class="ck">&#10003;</span></td></tr>
-<tr><td>Feedback a la familia</td><td><span class="tx">General</span></td><td><span class="tx">Periódico</span></td><td><span class="tx">Periódico</span></td></tr>
-<tr><td>Sesión adaptada a su perfil</td><td><span class="no">&ndash;</span></td><td><span class="tx">Parcial</span></td><td><span class="tx">Total</span></td></tr>
 </tbody></table></div>
+<p class="tabhint">Toca una modalidad para ver qué incluye</p>
+<div class="tabs" id="tabs">
+<details><summary><span>Grupal</span><em>11 €/sesión</em></summary><ul class="inc"><li>Sesión de 75 min a la semana</li><li>Grupo muy reducido</li><li>Corrección técnica individual</li><li>Planificación por ciclos</li><li>Valoración inicial</li><li>Feedback general a la familia</li></ul></details>
+<details><summary><span>Dúo</span><em>25 €/sesión por niño</em></summary><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por niño</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></details>
+<details><summary><span>Individual</span><em>35 €/sesión</em></summary><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></details>
+</div>
 <div class="cta"><a class="btn o" href="#contacto">Reserva tu plaza</a></div>
 </div></section>
 <div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a jueves · 16:15 a 17:30</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
@@ -287,38 +312,10 @@ header.top .wrap{max-width:1280px}
 <div class="it"><div class="ic">💙</div><h3>Inclusión</h3><p>Entrenamientos adaptados para que todos puedan participar.</p></div>
 </div></div></section>
 
-<section class="progs" id="programas"><div class="wrap">
-<h2>Elige tu <em>modalidad</em></h2>
-<p class="sub">Una sesión semanal de 75 minutos. Tres formas de entrenar, para jugadores y para porteros.</p>
-<h3 class="grp">Jugadores</h3>
-<div class="grid">
-<div class="card"><h3>Grupal</h3><div class="m">De 6 a 8 jugadores</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Tecnificación en grupo muy reducido con corrección individual.</p><ul class="inc"><li>Sesión de 75 min a la semana</li><li>Grupo muy reducido</li><li>Corrección técnica individual</li><li>Planificación por ciclos</li><li>Valoración inicial</li><li>Feedback general a la familia</li></ul></div>
-<div class="card"><h3>Dúo</h3><div class="m">2 jugadores</div><div class="p">25 €<small> /sesión</small></div><p>Por jugador. Unos 100 € al mes. Ritmo propio y trabajo en pareja.</p><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por jugador</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></div>
-<div class="card top"><h3>Individual</h3><div class="m">1 jugador</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Atención personal y plan de mejora a medida.</p><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva durante toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></div>
-</div>
-<h3 class="grp">Porteros</h3>
-<div class="grid">
-<div class="card"><h3>Grupal</h3><div class="m">De 4 a 6 porteros</div><div class="p">11 €<small> /sesión</small></div><p>44 € al mes. Programa propio de porteros, por edad y nivel.</p><ul class="inc"><li>Sesión de 75 min a la semana</li><li>Grupo muy reducido</li><li>Corrección técnica individual</li><li>Planificación por ciclos</li><li>Valoración inicial</li><li>Feedback general a la familia</li></ul></div>
-<div class="card"><h3>Dúo</h3><div class="m">2 porteros</div><div class="p">25 €<small> /sesión</small></div><p>Por portero. Unos 100 € al mes. Trabajo técnico específico en pareja.</p><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por jugador</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></div>
-<div class="card top"><h3>Individual</h3><div class="m">1 portero</div><div class="p">35 €<small> /sesión</small></div><p>Unos 140 € al mes. Entrenamiento uno a uno con corrección continua.</p><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva durante toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></div>
-</div>
-<p class="note">Sesiones de 75 minutos, una a la semana. Entrenamientos de puertas abiertas gratuitos para conocer la metodología: pregúntanos por las fechas.</p>
-</div></section>
-
 <section id="porteros"><div class="wrap gk">
 <div class="big"><div class="d">Porteros<br><b>con programa propio</b></div><p style="margin-top:18px;color:#c9d3f0">Grupos de 4 a 6 porteros, organizados por edad, nivel y necesidades técnicas. También en dúo e individual.</p></div>
 <div><h2 style="font-size:clamp(34px,5vw,58px)">Qué <em>entrenamos</em></h2>
 <ul><li>Posición base y desplazamientos</li><li>Blocaje frontal, lateral y a distintas alturas</li><li>Caídas, estiradas y desvíos</li><li>Balones aéreos</li><li>1x1 y reducción de espacio</li><li>Juego con pies</li><li>Segunda acción y rechaces</li><li>Comunicación y toma de decisiones</li></ul></div>
-</div></section>
-
-<section class="why" id="por-que"><div class="wrap">
-<h2>Por qué <em>Meta Uno</em></h2>
-<div class="g3">
-<div class="it"><div class="n">01</div><h3>Atención real</h3><p>Pocos jugadores por entrenador: nadie pasa desapercibido.</p></div>
-<div class="it"><div class="n">02</div><h3>Método claro</h3><p>Observar, definir, entrenar, comprobar y reajustar en cada ciclo.</p></div>
-<div class="it"><div class="n">03</div><h3>Cercanía con las familias</h3><p>Comunicación directa y seguimiento de la evolución de cada jugador.</p></div>
-</div>
-<div class="btns" style="margin-top:34px"><a class="btn o" href="#contacto">Quiero información</a></div>
 </div></section>
 
 <section class="method" id="metodo"><div class="wrap">
@@ -394,4 +391,5 @@ window.location.href='mailto:contacto@metauno.es?subject='+encodeURIComponent('S
 
 
 </script>
+<script>(function(){var d=document.querySelectorAll('#tabs details');d.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})})})();</script>
 </body></html>
