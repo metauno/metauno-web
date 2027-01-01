@@ -253,6 +253,24 @@ h2{margin-bottom:12px}
 @media(max-width:700px){.tabs{grid-template-columns:1fr}.tabs summary{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}}
 @media(max-width:900px){section{padding:38px 0}.spec .g4,.steps{grid-template-columns:1fr 1fr!important}}
 @media(max-width:560px){.spec .g4{grid-template-columns:1fr 1fr!important}.spec p{font-size:12.5px}.spec h3{font-size:17px}.steps{grid-template-columns:1fr 1fr!important}.steps div{padding:12px 12px}.steps div:before{font-size:24px}.steps h3{font-size:16px}.steps p{font-size:12.5px}}
+
+.insd{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;border:2px solid var(--orange);margin-top:10px}
+.insd summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;position:relative;padding-right:34px}
+.insd summary::-webkit-details-marker{display:none}
+.insd summary span{font-family:Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
+.insd summary em{font-style:normal;font-size:12.5px;color:#666;font-weight:700}
+.insd summary:after{content:"+";position:absolute;right:12px;top:10px;color:var(--orange);font-size:26px;font-weight:700;line-height:1}
+.insd[open] summary:after{content:"\2013"}
+.insb{padding:2px 16px 16px}
+.insb ol{padding-left:20px;font-size:14.5px;line-height:1.55;margin:0 0 14px}
+.insb .btn{padding:12px 22px;font-size:15px}
+.insb .nt{font-size:12.5px;color:#555;margin:12px 0 0}.insb .nt a{color:var(--orange);font-weight:700}
+
+.partners .logos{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:center;align-items:center;margin:22px 0 6px}
+.partners .lg{height:78px;display:flex;align-items:center}
+.partners .lg img{max-height:78px;max-width:220px;width:auto;height:auto;object-fit:contain}
+.partners .lg:first-child img{max-height:52px}
+@media(max-width:560px){.partners .lg{height:64px}.partners .lg img{max-height:64px;max-width:150px}.partners .lg:first-child img{max-height:42px}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span class="bn"><i>META <b>UNO</b> <em>ACADEMY</em></i></span></a>
@@ -284,6 +302,10 @@ h2{margin-bottom:12px}
 <details><summary><span>Dúo</span><em>25 €/sesión por niño</em></summary><ul class="inc"><li>Todo lo de Grupal</li><li>Objetivos propios por niño</li><li>Análisis de vídeo puntual</li><li>Informe trimestral</li><li>Feedback periódico a la familia</li><li>Sesión parcialmente adaptada a su perfil</li></ul></details>
 <details><summary><span>Individual</span><em>35 €/sesión</em></summary><ul class="inc"><li>Todo lo de Dúo</li><li>Atención exclusiva toda la sesión</li><li>Sesión totalmente adaptada a su perfil</li><li>Ritmo y objetivos 100 % personalizados</li></ul></details>
 </div>
+<details class="insd" id="inscripcion"><summary><span>Cómo inscribirte</span><em>Online, sin papeles</em></summary>
+<div class="insb"><ol><li><b>Crea tu cuenta</b> con tu correo en Acceso familias.</li><li><b>Pulsa «+ Añadir hijo/a»</b> y pon sus datos y su foto.</li><li><b>Elige el día</b> (lunes a jueves, 16:15 a 17:30) y si quieres una clase de prueba.</li><li><b>Rellena la ficha</b>: datos del tutor, información médica y derechos de imagen. Firmas escribiendo tu nombre.</li></ol>
+<a class="btn o" href="intranet.html">Inscribir a mi hijo/a</a>
+<p class="nt">Tus datos y los de tu hijo o hija los ven solo Meta Uno y tu familia. <a href="privacidad.html">Política de privacidad</a>. ¿Dudas? <a href="https://wa.me/34612248481" rel="noopener">WhatsApp</a> o <a href="mailto:contacto@metauno.es">contacto@metauno.es</a>.</p></div></details>
 <div class="cta"><a class="btn o" href="#contacto">Reserva tu plaza</a></div>
 </div></section>
 <div class="strip"><div class="wrap"><span>📍 Campo Cristian Portugués "Portu" · Beniel</span><span>🗓️ Lunes a jueves · 16:15 a 17:30</span><span>👥 Grupos de 4 a 8 jugadores · Sesiones de 75 min</span></div></div>
@@ -336,20 +358,9 @@ h2{margin-bottom:12px}
 <details><summary>¿Cómo me inscribo?</summary><p>Rellena el formulario de abajo o escríbenos por WhatsApp. Te proponemos el grupo más adecuado y te explicamos los siguientes pasos.</p></details>
 </div></section>
 
-<div class="partners"><div class="wrap"><h2 style="font-size:clamp(28px,4vw,44px)">Nos <em>acompañan</em></h2>
-<div class="row"><span>HO Soccer</span></div>
+<div class="partners"><div class="wrap"><h2 style="font-size:clamp(26px,4vw,40px)">Nos <em>acompañan</em></h2>
+<div class="logos"><div class="lg"><img src="gharo-sport.png" alt="Gharo Protecciones, grupo MultiGarBen" loading="lazy"></div><div class="lg"><img src="ho-soccer.png" alt="HO Soccer" loading="lazy"></div></div>
 <a class="sp" href="#contacto">¿Quieres patrocinar a Meta Uno? Escríbenos</a></div></div>
-
-<section class="insc" id="inscripcion"><div class="wrap">
-<div class="info"><h2>Inscripción <em>online</em></h2>
-<p>La ficha de inscripción, los datos médicos y la autorización de imagen se rellenan ahora desde tu cuenta privada de <b>Acceso familias</b>, sin papeles y sin enviar datos por correo ni WhatsApp.</p>
-<p class="nt">Tus datos y los de tu hijo o hija los ven solo Meta Uno y tu familia. Más información en la <a href="privacidad.html">política de privacidad</a>.</p></div>
-<div class="card-steps" style="background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(11,12,16,.08)">
-<h3 style="margin:0 0 12px;color:var(--navy);font-size:26px">Cómo inscribirte</h3>
-<ol style="padding-left:20px;font-size:17px;line-height:1.6;margin:0 0 18px"><li><b>Crea tu cuenta</b> con tu correo en Acceso familias.</li><li><b>Pulsa «+ Añadir hijo/a»</b> y pon sus datos y su foto.</li><li><b>Elige el día</b> de entrenamiento (lunes a jueves, 16:15 a 17:30) y si quieres una clase de prueba.</li><li><b>Rellena la ficha</b>: datos del tutor, información médica y derechos de imagen. Firmas escribiendo tu nombre.</li></ol>
-<a class="btn" href="intranet.html" style="display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px">Inscribir a mi hijo/a</a>
-<p class="nt" style="margin:14px 0 0">¿Dudas? Escríbenos por <a href="https://wa.me/34612248481" rel="noopener">WhatsApp</a> o a <a href="mailto:contacto@metauno.es">contacto@metauno.es</a>.</p></div>
-</div></section>
 
 <section class="contact" id="contacto"><div class="wrap">
 <div class="info"><h2>Reserva tu <em>plaza</em></h2><p>Cuéntanos la edad y la posición de tu hijo o hija y te proponemos el grupo más adecuado.</p>
@@ -392,4 +403,5 @@ window.location.href='mailto:contacto@metauno.es?subject='+encodeURIComponent('S
 
 </script>
 <script>(function(){var d=document.querySelectorAll('#tabs details');d.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})})})();</script>
+<script>(function(){function o(){if(location.hash==='#inscripcion'){var d=document.getElementById('inscripcion');if(d)d.open=true}}addEventListener('hashchange',o);o()})();</script>
 </body></html>
