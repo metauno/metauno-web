@@ -172,21 +172,39 @@ function viewHome(){
   S.players=r.data||[];
   return signed(S.players.map(function(p){return p.photo_path}));
  }).then(function(){
-  var h='<div class="row sp"><h1>'+(S.isStaff?'Alumnos':'Mis <em>hijos</em>')+'</h1>'+(S.isStaff?'<button id="newP">+ Nuevo</button>':'')+'</div>';
+  var h='<div class="row sp"><h1>'+(S.isStaff?'Alumnos':'Mis <em>hijos</em>')+'</h1>'+(S.isStaff?'<button id="newP">+ Nuevo</button>':'<button id="addKid">+ Añadir hijo/a</button>')+'</div>';
   if(S.isStaff)h+='<input id="q" type="search" placeholder="Buscar alumno…" style="margin-bottom:12px">';
   h+='<div id="list"></div>';
   app.innerHTML=h;
   drawList('');
-  if(S.isStaff){$('#q').oninput=function(){drawList(this.value)};$('#newP').onclick=newPlayer}
+  if(S.isStaff){$('#q').oninput=function(){drawList(this.value)};$('#newP').onclick=newPlayer}else{$('#addKid').onclick=viewAddKid}
  }).catch(fail);
 }
 function drawList(q){
  q=(q||'').toLowerCase();
  var L=S.players.filter(function(p){return !q||p.full_name.toLowerCase().indexOf(q)>-1});
  var el=$('#list');
- if(!L.length){el.innerHTML=S.isStaff?'<div class="msg">Aún no hay alumnos. Pulsa «+ Nuevo» para crear el primero.</div>':'<div class="msg">Todavía no tienes hijos vinculados. Pide a Meta Uno que añada el correo <b>'+esc(S.profile.email||'')+'</b> a la ficha de tu hijo o hija, y vuelve a entrar.</div>';return}
- el.innerHTML=L.map(function(p){return '<div class="pl" data-id="'+esc(p.id)+'">'+avatar(p)+'<div><b>'+esc(p.full_name)+'</b><span class="muted">'+[age(p.birth_date),p.posicion,p.club].filter(Boolean).map(esc).join(' · ')+'</span></div></div>'}).join('');
+ if(!L.length){el.innerHTML=S.isStaff?'<div class="msg">Aún no hay alumnos. Pulsa «+ Nuevo» para crear el primero.</div>':'<div class="msg">Aún no has añadido a ningún hijo o hija. Pulsa <b>«+ Añadir hijo/a»</b> para poner sus datos y su foto.'+'</div>';return}
+ el.innerHTML=L.map(function(p){return '<div class="pl" data-id="'+esc(p.id)+'">'+avatar(p)+'<div><b>'+esc(p.full_name)+'</b>'+(S.isStaff&&p.from_family?' <span class="tag o">Alta familia</span>':'')+'<span class="muted">'+[age(p.birth_date),p.posicion,p.club].filter(Boolean).map(esc).join(' · ')+'</span></div></div>'}).join('');
  el.querySelectorAll('.pl').forEach(function(d){d.onclick=function(){viewPlayer(d.dataset.id)}});
+}
+function viewAddKid(){
+ var h='<p><a href="#" id="back">← Volver</a></p><div class="card"><h2 style="margin-top:0">Añadir hijo/a</h2><p class="muted">Estos datos los verá Meta Uno y solo tú (y quien tú autorices).</p><form id="fKid">'+
+ '<label>Nombre y apellidos</label><input id="kN" required>'+
+ '<label>Fecha de nacimiento</label><input id="kB" type="date" required>'+
+ '<label>Posición</label><select id="kP"><option>Jugador de campo</option><option>Portero</option></select>'+
+ '<label>Club al que pertenece</label><input id="kC" placeholder="Si no juega en ninguno, déjalo vacío">'+
+ '<label>Foto (opcional, se puede cambiar luego)</label><input id="kF" type="file" accept="image/*">'+
+ '<button class="full" type="submit" id="kS">Guardar</button></form></div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ $('#back').onclick=function(e){e.preventDefault();viewHome()};
+ $('#fKid').onsubmit=function(e){e.preventDefault();
+  var b=$('#kS');b.disabled=true;var f=$('#kF').files[0];
+  sb.rpc('register_child',{p_name:$('#kN').value.trim(),p_birth:$('#kB').value,p_pos:$('#kP').value,p_club:$('#kC').value.trim()}).then(function(r){
+   if(r.error)throw r.error;var id=r.data;
+   if(f){uploadPhoto({id:id},f,viewPlayer)}else{toast('Guardado');viewPlayer(id)}
+  }).catch(function(x){b.disabled=false;fail(x)});
+ };
 }
 function newPlayer(){
  var n=prompt('Nombre y apellidos del alumno/a:');if(!n||!n.trim())return;
@@ -223,13 +241,14 @@ var KIND={comentario:'Comentario',dieta:'Dieta',recomendacion:'Recomendación',v
 function drawPlayer(P,EV,NT,GD){
  var st=S.isStaff,h='';
  h+='<p><a href="#" id="back">← Volver</a></p>';
- h+='<div class="card"><div class="row">'+avatar(P,'big')+'<div><h2 style="margin:0">'+esc(P.full_name)+'</h2><div class="muted">'+[age(P.birth_date),P.posicion,P.club].filter(Boolean).map(esc).join(' · ')+'</div>'+(st?'<button class="sec sm" id="chPhoto" style="margin-top:8px">Cambiar foto</button><input id="fileP" type="file" accept="image/*" class="hide">':'')+'</div></div></div>';
- if(st){
+ h+='<div class="card"><div class="row">'+avatar(P,'big')+'<div><h2 style="margin:0">'+esc(P.full_name)+'</h2><div class="muted">'+[age(P.birth_date),P.posicion,P.club].filter(Boolean).map(esc).join(' · ')+'</div>'+'<button class="sec sm" id="chPhoto" style="margin-top:8px">'+(P.photo_path?'Cambiar foto':'Subir foto')+'</button><input id="fileP" type="file" accept="image/*" class="hide">'+'</div></div></div>';
+ {
   h+='<div class="card"><h3>Datos</h3><form id="fData"><label>Nombre y apellidos</label><input id="dN" required value="'+esc(P.full_name)+'">'+
   '<label>Fecha de nacimiento</label><input id="dB" type="date" value="'+esc(P.birth_date||'')+'">'+
   '<label>Posición</label><select id="dP"><option value="">—</option><option'+(P.posicion==='Portero'?' selected':'')+'>Portero</option><option'+(P.posicion==='Jugador de campo'?' selected':'')+'>Jugador de campo</option></select>'+
   '<label>Club al que pertenece</label><input id="dC" value="'+esc(P.club||'')+'">'+
-  '<button class="full" type="submit">Guardar datos</button></form></div>';
+  '<button class="full" type="submit">Guardar datos</button></form></div>';}
+ if(st){
   h+='<div class="card"><h3>Familias con acceso</h3><p class="muted">Correos de los padres o tutores que pueden ver esta ficha.</p>'+
   GD.map(function(g){return '<div class="row sp" style="margin:6px 0"><span>'+esc(g.email)+'</span><button class="del" data-g="'+esc(g.id)+'">Quitar</button></div>'}).join('')+
   '<form id="fG" class="row" style="margin-top:10px"><input id="gE" type="email" placeholder="correo@ejemplo.com" required><button type="submit" class="sm">Añadir</button></form></div>';
@@ -255,12 +274,11 @@ function drawPlayer(P,EV,NT,GD){
  app.innerHTML=h;
  window.scrollTo(0,0);
  $('#back').onclick=function(e){e.preventDefault();viewHome()};
- if(!st)return;
-
  $('#chPhoto').onclick=function(){$('#fileP').click()};
  $('#fileP').onchange=function(){var f=this.files[0];if(f)uploadPhoto(P,f)};
  $('#fData').onsubmit=function(e){e.preventDefault();
   sb.from('players').update({full_name:$('#dN').value.trim(),birth_date:$('#dB').value||null,posicion:$('#dP').value||null,club:$('#dC').value.trim()||null}).eq('id',P.id).then(function(r){if(r.error)throw r.error;toast('Datos guardados');viewPlayer(P.id)}).catch(fail)};
+ if(!st)return;
  $('#fG').onsubmit=function(e){e.preventDefault();
   sb.from('guardians').insert({player_id:P.id,email:$('#gE').value.trim().toLowerCase()}).then(function(r){if(r.error)throw r.error;viewPlayer(P.id)}).catch(fail)};
  app.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){sb.from('guardians').delete().eq('id',b.dataset.g).then(function(){viewPlayer(P.id)}).catch(fail)}});
@@ -290,7 +308,7 @@ function evForm(P){
  }
  build(tipo);
 }
-function uploadPhoto(P,file){
+function uploadPhoto(P,file,done){
  toast('Subiendo foto…');
  var img=new Image(),url=URL.createObjectURL(file);
  img.onload=function(){
@@ -303,7 +321,7 @@ function uploadPhoto(P,file){
     if(r.error)throw r.error;
     delete S.urls[path];
     return sb.from('players').update({photo_path:path}).eq('id',P.id);
-   }).then(function(r){if(r.error)throw r.error;toast('Foto actualizada');viewPlayer(P.id)}).catch(fail);
+   }).then(function(r){if(r.error)throw r.error;toast('Foto actualizada');(done||viewPlayer)(P.id)}).catch(fail);
   },'image/jpeg',.85);
  };
  img.onerror=function(){toast('No se puede leer esa imagen')};

@@ -356,7 +356,7 @@ header.top .wrap{max-width:1280px}
 <label for="i_pos">Posición</label><select id="i_pos"><option>Jugador de campo</option><option>Portero</option></select>
 <label for="i_mod">Modalidad</label><select id="i_mod"><option>Grupal</option><option>Dúo</option><option>Individual</option><option>Aún no lo sé</option></select>
 <label for="i_cam">Talla de camiseta</label><input id="i_cam" placeholder="Ej.: 10, 12, S">
-<label for="i_hor">Horario preferido (no es definitivo)</label><input id="i_hor" placeholder="Ej.: martes o jueves por la tarde">
+<label for="i_hor">Día de entrenamiento (lunes a jueves, 16:15 a 17:30)</label><select id="i_hor" required><option value="">Elige un día…</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Me da igual (lo confirma Meta Uno)</option></select>
 <h3>2. Padre, madre o tutor legal</h3>
 <label for="i_tut">Nombre y apellidos</label><input id="i_tut" required autocomplete="name">
 <label for="i_dni">DNI</label><input id="i_dni" required>
@@ -425,7 +425,7 @@ window.location.href='mailto:contacto@metauno.es?subject='+encodeURIComponent('S
 var f=document.getElementById('ficha');if(!f)return;
 function g(i){return (document.getElementById(i).value||'').trim()}
 function msg(){var im=f.querySelector('input[name=img]:checked');var d=new Date().toLocaleDateString('es-ES');
-return 'FICHA DE INSCRIPCIÓN - META UNO\n\nJUGADOR/A\nNombre: '+g('i_nom')+'\nNacimiento: '+g('i_nac')+'\nClub: '+g('i_club')+'\nCategoría: '+g('i_cat')+'\nPosición: '+g('i_pos')+'\nModalidad: '+g('i_mod')+'\nTalla camiseta: '+g('i_cam')+'\nHorario preferido: '+g('i_hor')+
+return 'FICHA DE INSCRIPCIÓN - META UNO\n\nJUGADOR/A\nNombre: '+g('i_nom')+'\nNacimiento: '+g('i_nac')+'\nClub: '+g('i_club')+'\nCategoría: '+g('i_cat')+'\nPosición: '+g('i_pos')+'\nModalidad: '+g('i_mod')+'\nTalla camiseta: '+g('i_cam')+'\nDía de entrenamiento (16:15-17:30): '+g('i_hor')+
 '\n\nTUTOR LEGAL\nNombre: '+g('i_tut')+'\nDNI: '+g('i_dni')+'\nTeléfono: '+g('i_tel')+'\nEmail: '+g('i_ema')+
 '\n\nINFORMACIÓN MÉDICA\nAlergias: '+g('i_ale')+'\nEnfermedades: '+g('i_enf')+'\nMedicación: '+g('i_med')+'\nLesiones/observaciones: '+g('i_les')+
 '\n\nAUTORIZACIONES\nEmergencia médica: SÍ autorizo\nImagen: '+(im?im.value:'')+'\nNormas Meta Uno: aceptadas\nDatos correctos y tratamiento de datos: aceptado\n\nFirma (nombre completo): '+g('i_fir')+'\nFecha: '+d;}
