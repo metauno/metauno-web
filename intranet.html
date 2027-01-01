@@ -61,7 +61,7 @@ svg text{font-family:Arial,sans-serif}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:50;max-width:90%}
 .hide{display:none!important}
 a{color:var(--blue)}
-.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-weight:400;font-size:14px;line-height:1.35}.chk input{width:auto;margin-top:3px;flex:0 0 auto}.legal{font-size:12px;color:#667;line-height:1.4;margin-top:12px}h3.sec3{margin:18px 0 0}</style>
+.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-weight:400;font-size:14px;line-height:1.35}.chk input{width:auto;margin-top:3px;flex:0 0 auto}.legal{font-size:12px;color:#667;line-height:1.4;margin-top:12px}h3.sec3{margin:18px 0 0}input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;text-align:left;display:block}input[type=date]::-webkit-date-and-time-value{text-align:left}.chk span{flex:1 1 auto;min-width:0}</style>
 </head>
 <body>
 <header class="top">
@@ -230,16 +230,16 @@ function fichaFields(F,pre){
  '<label>Medicación habitual</label><input id="'+pre+'med" placeholder="Si no tiene, escribe: ninguna" required value="'+v('medicacion')+'">'+
  '<label>Lesiones recientes u observaciones</label><textarea id="'+pre+'les">'+v('lesiones')+'</textarea>'+
  '<h3 class="sec3">Autorizaciones y consentimientos</h3>'+
- '<label class="chk"><input type="checkbox" id="'+pre+'pat" required'+(F.patria_potestad?' checked':'')+'> Declaro ser el padre, madre o tutor legal del alumno/a y tener la patria potestad. Si el otro progenitor también la tiene, está informado y de acuerdo con esta inscripción y con las autorizaciones que marco.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'pat" required'+(F.patria_potestad?' checked':'')+'><span>Declaro ser el padre, madre o tutor legal del alumno/a y tener la patria potestad. Si el otro progenitor también la tiene, está informado y de acuerdo con esta inscripción y con las autorizaciones que marco.</span></label>'+
  '<label class="chk"><input type="checkbox" id="'+pre+'sal" required'+(F.consentimiento_salud?' checked':'')+'> <span><b>Datos de salud.</b> Doy mi consentimiento explícito para que Meta Uno trate los datos de salud que he indicado arriba, solo para cuidar del alumno/a y adaptar el entrenamiento. Solo los verán los entrenadores. Puedo retirarlo cuando quiera.</span></label>'+
- '<label class="chk"><input type="checkbox" id="'+pre+'eme" required'+(F.autoriza_emergencia?' checked':'')+'> Autorizo a los responsables de Meta Uno a actuar y pedir asistencia médica en caso de emergencia, avisándome lo antes posible.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'eme" required'+(F.autoriza_emergencia?' checked':'')+'><span>Autorizo a los responsables de Meta Uno a actuar y pedir asistencia médica en caso de emergencia, avisándome lo antes posible.</span></label>'+
  '<p style="margin:14px 0 0;font-weight:600">Derechos de imagen (elige una; no es obligatorio autorizar la difusión para inscribirte):</p>'+
- ['redes','interno','no'].map(function(k){return '<label class="chk"><input type="radio" name="'+pre+'img" value="'+k+'" required'+(F.derechos_imagen===k?' checked':'')+'> '+IMG[k]+'</label>'}).join('')+
+ ['redes','interno','no'].map(function(k){return '<label class="chk"><input type="radio" name="'+pre+'img" value="'+k+'" required'+(F.derechos_imagen===k?' checked':'')+'><span>'+IMG[k]+'</span></label>'}).join('')+
  '<p class="legal" style="margin-top:0">No publicaremos el nombre completo del alumno/a junto a su imagen. Puedes cambiar esta opción cuando quieras desde esta ficha.</p>'+
- '<label class="chk"><input type="checkbox" id="'+pre+'m14"'+(F.acuerdo_mayor14?' checked':'')+'> Marcar solo si el alumno/a tiene 14 años o más: está informado/a y de acuerdo con el uso de sus datos y su imagen.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'m14"'+(F.acuerdo_mayor14?' checked':'')+'><span>Marcar solo si el alumno/a tiene 14 años o más: está informado/a y de acuerdo con el uso de sus datos y su imagen.</span></label>'+
  '<h3 class="sec3">Normas y firma</h3>'+
- '<label class="chk"><input type="checkbox" id="'+pre+'nor" required'+(F.acepta_normas?' checked':'')+'> Acepto el Código Meta Uno: respeto a entrenadores y compañeros, puntualidad y asistencia, cuidado del material e instalaciones y organización técnica de los grupos.</label>'+
- '<label class="chk"><input type="checkbox" id="'+pre+'ver" required'+(F.acepta_normas?' checked':'')+'> He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y declaro que los datos son correctos y que el alumno/a está en condiciones de practicar deporte.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'nor" required'+(F.acepta_normas?' checked':'')+'><span>Acepto el Código Meta Uno: respeto a entrenadores y compañeros, puntualidad y asistencia, cuidado del material e instalaciones y organización técnica de los grupos.</span></label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'ver" required'+(F.acepta_normas?' checked':'')+'><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y declaro que los datos son correctos y que el alumno/a está en condiciones de practicar deporte.</span></label>'+
  '<label>Firma: escribe tu nombre completo</label><input id="'+pre+'fir" required value="'+v('firma')+'">'+
  '<p class="legal"><b>Información básica sobre protección de datos.</b> Responsable: Asociación Deportiva Meta Uno (CIF G26600692), Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel. Finalidad: gestionar la inscripción, la seguridad del alumno/a y, si lo autorizas, el uso de su imagen. Base jurídica: ejecución del servicio y tu consentimiento. Destinatarios: proveedores técnicos (Supabase, alojamiento en la UE) y, en emergencia, servicios sanitarios. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad en contacto@metauno.es, y reclamación ante la AEPD. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>';
 }
