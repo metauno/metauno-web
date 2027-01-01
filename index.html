@@ -11,15 +11,15 @@
 <style>
 :root{--ink:#0b0c10;--navy:#12275f;--blue:#1e3f9e;--orange:#f27a14;--cream:#f6f4ef;--w:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--w);line-height:1.55;overflow-x:hidden}
 h1,h2,h3,.d{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;overflow-wrap:break-word;word-break:normal}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,12,16,.92);backdrop-filter:blur(8px)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:22px;letter-spacing:.04em}
-.brand img{height:44px;width:auto}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:88px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:22px;letter-spacing:.04em}
+.brand img{height:72px;width:auto;margin:-2px 0}
 .brand b{color:var(--orange);font-weight:400}
 nav.menu{display:flex;gap:22px;align-items:center}
 nav.menu a{color:#e8ecfa;text-decoration:none;font-weight:600;font-size:15px}
@@ -122,12 +122,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 footer a{color:#fff}
 .fwa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#06310f;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 @media(max-width:900px){
- nav.menu{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0c10;flex-direction:column;padding:18px 22px;gap:16px;align-items:flex-start}
+ nav.menu{display:none;position:absolute;top:88px;left:0;right:0;background:#0b0c10;flex-direction:column;padding:18px 22px;gap:16px;align-items:flex-start}
  nav.menu.open{display:flex}.burger{display:block}
  .hero .wrap,.about .wrap,.gk,.contact .wrap{grid-template-columns:1fr}
  .hero .logo{order:-1;justify-self:start}.hero .logo img{width:150px}
  .grid,.steps,.spec .g4{grid-template-columns:1fr 1fr}.why .g3{grid-template-columns:1fr}.gk ul{columns:1}section{padding:64px 0}}
-@media(max-width:560px){.grid,.steps,.spec .g4{grid-template-columns:1fr}.brand span{display:none}}
+@media(max-width:560px){.grid,.steps,.spec .g4{grid-template-columns:1fr}}
 
 /* hero compacto + precios primero */
 .hero{min-height:auto;padding:104px 0 46px}
@@ -176,22 +176,67 @@ table.pt-t{table-layout:fixed;min-width:0;width:100%}
 }
 
 @media(max-width:560px){.pt-t thead th{font-size:12.5px;padding:12px 1px}}
+
+/* cabecera: escudo grande + nombre */
+.bn{display:flex;flex-direction:column;line-height:1}
+.bn i{font-style:normal;display:block;font-size:34px;letter-spacing:.02em;transform:skewX(-9deg);transform-origin:left bottom;text-shadow:0 2px 0 rgba(0,0,0,.6);white-space:nowrap}
+.bn i b{color:var(--orange);font-weight:400}
+.bn i em{font-style:normal;color:#fff}
+.bn small{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#aab6e6;margin-top:6px;white-space:nowrap}
+.hero{padding-top:128px}
+@media(max-width:900px){.hero{padding:108px 0 22px}.hero .kicker{display:block!important;font-size:12.5px;line-height:1.35;margin-bottom:12px;letter-spacing:.1em}}
+@media(max-width:560px){header.top .wrap{height:80px}.brand img{height:64px}.bn i{font-size:25px}.bn small{font-size:9.5px;letter-spacing:.14em;margin-top:5px}nav.menu{top:80px}.hero{padding-top:100px}html{scroll-padding-top:88px}}
+@media(max-width:370px){.bn i{font-size:22px}.bn small{font-size:8.5px}.brand img{height:58px}}
+
+nav.menu a{white-space:nowrap}
+@media(min-width:901px){nav.menu{gap:16px}nav.menu a{font-size:14.5px}}
+.brand{min-width:0;flex:1 1 auto}.burger{flex:0 0 auto}.bn{min-width:0}
+@media(max-width:560px){.bn i{font-size:clamp(19px,6vw,25px)}.brand{gap:8px}}.burger{position:relative;z-index:2}
+
+/* v2: tipografías cabecera/hero, inscripción */
+:root{--B:42px}
+@media(max-width:900px){:root{--B:clamp(24px,7.4vw,32px)}}
+header.top .wrap{max-width:1280px}
+.bn i{font-size:var(--B)!important;white-space:normal}
+.bn{max-width:100%}
+.hero .kicker{font-family:Impact,"Arial Narrow Bold",sans-serif!important;font-weight:400!important;font-size:var(--B)!important;letter-spacing:.02em!important;line-height:1.05!important;margin-bottom:14px!important}
+.hero h1{font-size:calc(var(--B)*.86)!important}
+.hero .wrap{grid-template-columns:1fr!important}
+.hero .lead{display:block!important;max-width:640px;font-size:18px}
+@media(max-width:900px){.hero .lead{font-size:16px}.hero .kicker{margin-bottom:10px!important}}
+.insc{background:var(--cream)}
+.insc .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.insc .wrap>*{min-width:0}
+.insc .info p{font-size:17px;margin:12px 0}
+.insc .nt{font-size:14px;color:#555}
+.insc form{box-shadow:0 10px 30px rgba(11,12,16,.08)}
+.insc form h3{font-size:26px;margin:22px 0 14px;color:var(--navy)}
+.insc form h3:first-child{margin-top:0}
+.insc .q{font-weight:700;font-size:14px;margin:10px 0 8px}
+.insc .alt a{color:var(--orange);font-weight:700}
+@media(max-width:900px){.insc .wrap{grid-template-columns:1fr;gap:22px}.insc form{padding:22px}}
+
+/* v2b ajustes */
+.hero .wrap{width:100%}
+@media(min-width:901px){:root{--B:36px}.bn i{white-space:nowrap}.hero .kicker{white-space:nowrap}}
+@media(max-width:900px){.hero .lead{display:none!important}.hero:after{opacity:.3}.hero{padding-bottom:26px}}
+
+@media(min-width:901px) and (max-width:1240px){:root{--B:28px}nav.menu{gap:11px}nav.menu a{font-size:13px}.wa{padding:8px 12px}.brand img{height:60px}}
 </style></head><body>
 <header class="top"><div class="wrap">
-<a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span>META <b>UNO</b></span></a>
+<a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span class="bn"><i>META <b>UNO</b> <em>ACADEMY</em></i></span></a>
 <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav.menu').classList.toggle('open')">☰</button>
 <nav class="menu" onclick="this.classList.remove('open')">
-<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Método</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a>
+<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#programas">Programas</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
 <a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
 </nav></div></header>
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
-<div class="in"><div class="kicker">Temporada 2026/27 · Tecnificación de fútbol base · Beniel</div>
+<div class="in"><div class="kicker">Academia de tecnificación de fútbol</div>
 <h1>Entrenar. <br>Aprender. <br><span>Evolucionar.</span></h1>
 <p class="lead">Tecnificación de porteros y jugadores en grupos muy reducidos, con corrección individual en cada sesión.</p>
 <div class="btns"><a class="btn o" href="#contacto">Reserva tu plaza</a><a class="btn g" href="#contacto">Pide una valoración</a></div></div>
-<div class="logo"><img src="logo.webp" alt="Escudo de Meta Uno"></div>
 </div></div>
 <section class="pt" id="precios"><div class="wrap">
 <h2>Precios y <em>qué incluye</em></h2>
@@ -274,10 +319,10 @@ table.pt-t{table-layout:fixed;min-width:0;width:100%}
 </div></section>
 
 <section class="method" id="metodo"><div class="wrap">
-<h2>Nuestro <em>método</em></h2>
+<h2>Nuestra <em>metodología</em></h2>
 <p class="sub">Observar, definir, entrenar, comprobar y reajustar. Cada ciclo sigue esta lógica.</p>
 <div class="steps">
-<div><h3>Alta densidad</h3><p>Muchas acciones significativas por jugador y pocos tiempos de espera.</p></div>
+<div><h3>Alta intensidad</h3><p>Ritmo alto: muchas acciones significativas por jugador y pocos tiempos de espera.</p></div>
 <div><h3>Corrección útil</h3><p>Consignas breves y aplicables en la siguiente repetición.</p></div>
 <div><h3>Variabilidad</h3><p>Cambiamos distancias, ángulos, velocidades y oposición.</p></div>
 <div><h3>Transferencia</h3><p>El criterio final: que la mejora aparezca en el juego real.</p></div>
@@ -294,6 +339,46 @@ table.pt-t{table-layout:fixed;min-width:0;width:100%}
 <div class="partners"><div class="wrap"><h2 style="font-size:clamp(28px,4vw,44px)">Nos <em>acompañan</em></h2>
 <div class="row"><span>HO Soccer</span></div>
 <a class="sp" href="#contacto">¿Quieres patrocinar a Meta Uno? Escríbenos</a></div></div>
+
+<section class="insc" id="inscripcion"><div class="wrap">
+<div class="info"><h2>Ficha de <em>inscripción</em></h2>
+<p>Rellena la ficha y la autorización de imagen desde el móvil, sin imprimir nada. Al terminar se abrirá tu correo con todo escrito y solo tienes que pulsar enviar.</p>
+<p class="nt">Los datos médicos solo los usamos para cuidar de tu hijo o hija durante el entrenamiento.</p></div>
+<form id="ficha" action="#" method="get">
+<h3>1. Jugador o portero</h3>
+<label for="i_nom">Nombre y apellidos</label><input id="i_nom" required>
+<label for="i_nac">Fecha de nacimiento</label><input id="i_nac" type="date" required>
+<label for="i_club">Club actual</label><input id="i_club">
+<label for="i_cat">Categoría</label><select id="i_cat"><option>Prebenjamín</option><option>Benjamín</option><option>Alevín</option><option>Infantil</option><option>Cadete</option><option>Juvenil</option></select>
+<label for="i_pos">Posición</label><select id="i_pos"><option>Jugador de campo</option><option>Portero</option></select>
+<label for="i_mod">Modalidad</label><select id="i_mod"><option>Grupal</option><option>Dúo</option><option>Individual</option><option>Aún no lo sé</option></select>
+<label for="i_cam">Talla de camiseta</label><input id="i_cam" placeholder="Ej.: 10, 12, S">
+<label for="i_hor">Horario preferido (no es definitivo)</label><input id="i_hor" placeholder="Ej.: martes o jueves por la tarde">
+<h3>2. Padre, madre o tutor legal</h3>
+<label for="i_tut">Nombre y apellidos</label><input id="i_tut" required autocomplete="name">
+<label for="i_dni">DNI</label><input id="i_dni" required>
+<label for="i_tel">Teléfono</label><input id="i_tel" type="tel" required autocomplete="tel">
+<label for="i_ema">Email</label><input id="i_ema" type="email" required autocomplete="email">
+<h3>3. Información médica</h3>
+<label for="i_ale">Alergias</label><input id="i_ale" placeholder="Si no tiene, escribe: ninguna">
+<label for="i_enf">Enfermedades relevantes</label><input id="i_enf" placeholder="Si no tiene, escribe: ninguna">
+<label for="i_med">Medicación habitual</label><input id="i_med" placeholder="Si no tiene, escribe: ninguna">
+<label for="i_les">Lesiones recientes u observaciones</label><textarea id="i_les"></textarea>
+<h3>4. Autorizaciones</h3>
+<label class="chk"><input type="checkbox" id="i_eme" required> Autorizo a los responsables de Meta Uno a actuar y pedir asistencia médica en caso de emergencia.</label>
+<p class="q">Derechos de imagen (elige una):</p>
+<label class="chk"><input type="radio" name="img" value="Autorizo el uso de imagen en redes sociales y material promocional de Meta Uno" required> Autorizo el uso de fotos y vídeos en redes sociales y material promocional de Meta Uno.</label>
+<label class="chk"><input type="radio" name="img" value="Autorizo solo la grabación con fines formativos internos (no difusión pública)"> Autorizo solo grabaciones para la formación interna (análisis del jugador), sin difusión pública.</label>
+<label class="chk"><input type="radio" name="img" value="No autorizo la difusión de imagen"> No autorizo la difusión de imagen.</label>
+<h3>5. Normas y firma</h3>
+<label class="chk"><input type="checkbox" id="i_nor" required> Acepto el Código Meta Uno: respeto a entrenadores y compañeros, puntualidad y asistencia, cuidado del material e instalaciones y organización técnica de los grupos.</label>
+<label class="chk"><input type="checkbox" id="i_ver" required> Declaro que los datos son correctos y que el participante está en condiciones de practicar deporte. Acepto el tratamiento de los datos para gestionar la inscripción.</label>
+<label for="i_fir">Firma: escribe tu nombre completo</label><input id="i_fir" required>
+<button class="send" type="submit">Enviar ficha por correo</button>
+<p class="alt" style="text-align:center;margin:12px 0 0;font-size:14px">¿Prefieres WhatsApp? <a href="#" id="fichaWa" style="text-decoration:underline">Enviar por WhatsApp</a></p>
+<p class="legal"><strong>Responsable:</strong> Asociación Deportiva Meta Uno (CIF G26600692), Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel. <strong>Finalidad:</strong> gestionar la inscripción, la seguridad del alumno y, si lo autorizas, el uso de su imagen. <strong>Derechos:</strong> acceso, rectificación, supresión y revocación de la autorización de imagen en cualquier momento en contacto@metauno.es.</p>
+</form>
+</div></section>
 
 <section class="contact" id="contacto"><div class="wrap">
 <div class="info"><h2>Reserva tu <em>plaza</em></h2><p>Cuéntanos la edad y la posición de tu hijo o hija y te proponemos el grupo más adecuado.</p>
@@ -317,7 +402,7 @@ table.pt-t{table-layout:fixed;min-width:0;width:100%}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>Asociación Deportiva Meta Uno · CIF G26600692<br>Beniel (Murcia) · <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></span><span>Entrenar. Aprender. Evolucionar.</span><div class="soc"><a href="https://www.instagram.com/metaunoacademy" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@metaunoacademy" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@MetaUnoAcademy" rel="noopener" target="_blank">YouTube</a><a href="https://www.facebook.com/share/1CZkzETe3m/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></div></div></footer>
+<footer><div class="wrap"><span>Asociación Deportiva Meta Uno · CIF G26600692<br>Beniel (Murcia) · <a href="mailto:contacto@metauno.es">contacto@metauno.es</a></span><span>Entrenar. Aprender. Evolucionar.<br><a href="intranet.html">Acceso familias</a></span><div class="soc"><a href="https://www.instagram.com/metaunoacademy" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@metaunoacademy" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@MetaUnoAcademy" rel="noopener" target="_blank">YouTube</a><a href="https://www.facebook.com/share/1CZkzETe3m/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></div></div></footer>
 <a class="fwa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener" aria-label="WhatsApp">💬</a>
 <script>
 (function(){
@@ -331,6 +416,21 @@ window.location.href='https://wa.me/34612248481?text='+encodeURIComponent(msg())
 document.getElementById('porEmail').addEventListener('click',function(ev){ev.preventDefault();
 if(!f.reportValidity())return;
 window.location.href='mailto:contacto@metauno.es?subject='+encodeURIComponent('Solicitud de plaza - Meta Uno')+'&body='+encodeURIComponent(msg());});
+})();
+
+(function(){
+var f=document.getElementById('ficha');if(!f)return;
+function g(i){return (document.getElementById(i).value||'').trim()}
+function msg(){var im=f.querySelector('input[name=img]:checked');var d=new Date().toLocaleDateString('es-ES');
+return 'FICHA DE INSCRIPCIÓN - META UNO\n\nJUGADOR/A\nNombre: '+g('i_nom')+'\nNacimiento: '+g('i_nac')+'\nClub: '+g('i_club')+'\nCategoría: '+g('i_cat')+'\nPosición: '+g('i_pos')+'\nModalidad: '+g('i_mod')+'\nTalla camiseta: '+g('i_cam')+'\nHorario preferido: '+g('i_hor')+
+'\n\nTUTOR LEGAL\nNombre: '+g('i_tut')+'\nDNI: '+g('i_dni')+'\nTeléfono: '+g('i_tel')+'\nEmail: '+g('i_ema')+
+'\n\nINFORMACIÓN MÉDICA\nAlergias: '+g('i_ale')+'\nEnfermedades: '+g('i_enf')+'\nMedicación: '+g('i_med')+'\nLesiones/observaciones: '+g('i_les')+
+'\n\nAUTORIZACIONES\nEmergencia médica: SÍ autorizo\nImagen: '+(im?im.value:'')+'\nNormas Meta Uno: aceptadas\nDatos correctos y tratamiento de datos: aceptado\n\nFirma (nombre completo): '+g('i_fir')+'\nFecha: '+d;}
+f.addEventListener('submit',function(ev){ev.preventDefault();
+window.location.href='mailto:contacto@metauno.es?subject='+encodeURIComponent('Ficha de inscripción - '+g('i_nom'))+'&body='+encodeURIComponent(msg());});
+document.getElementById('fichaWa').addEventListener('click',function(ev){ev.preventDefault();
+if(!f.reportValidity())return;
+window.location.href='https://wa.me/34612248481?text='+encodeURIComponent(msg());});
 })();
 </script>
 </body></html>
