@@ -61,7 +61,7 @@ svg text{font-family:Arial,sans-serif}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:50;max-width:90%}
 .hide{display:none!important}
 a{color:var(--blue)}
-</style>
+.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-weight:400;font-size:14px;line-height:1.35}.chk input{width:auto;margin-top:3px;flex:0 0 auto}.legal{font-size:12px;color:#667;line-height:1.4;margin-top:12px}h3.sec3{margin:18px 0 0}</style>
 </head>
 <body>
 <header class="top">
@@ -69,6 +69,7 @@ a{color:var(--blue)}
 <div class="who hide" id="who"><span id="whoTxt"></span><button class="sec sm" id="btnOut">Salir</button></div>
 </header>
 <main id="app"><p class="muted">Cargando…</p></main>
+<p style="text-align:center;font-size:13px;margin:24px 0"><a href="privacidad.html">Política de privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="index.html">Volver a la web</a></p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -169,8 +170,8 @@ function viewHome(){
  app.innerHTML='<p class="muted">Cargando…</p>';
  sb.from('players').select('*').order('full_name').then(function(r){
   if(r.error)throw r.error;
-  S.players=r.data||[];
-  return signed(S.players.map(function(p){return p.photo_path}));
+  S.players=r.data||[];S.insc={};
+  return (S.isStaff?sb.from('inscripciones').select('player_id,derechos_imagen'):Promise.resolve({data:[]})).then(function(x){(x.data||[]).forEach(function(i){S.insc[i.player_id]=i.derechos_imagen})}).then(function(){return signed(S.players.map(function(p){return p.photo_path}))});
  }).then(function(){
   var h='<div class="row sp"><h1>'+(S.isStaff?'Alumnos':'Mis <em>hijos</em>')+'</h1>'+(S.isStaff?'<button id="newP">+ Nuevo</button>':'<button id="addKid">+ Añadir hijo/a</button>')+'</div>';
   if(S.isStaff)h+='<input id="q" type="search" placeholder="Buscar alumno…" style="margin-bottom:12px">';
@@ -185,7 +186,7 @@ function drawList(q){
  var L=S.players.filter(function(p){return !q||p.full_name.toLowerCase().indexOf(q)>-1});
  var el=$('#list');
  if(!L.length){el.innerHTML=S.isStaff?'<div class="msg">Aún no hay alumnos. Pulsa «+ Nuevo» para crear el primero.</div>':'<div class="msg">Aún no has añadido a ningún hijo o hija. Pulsa <b>«+ Añadir hijo/a»</b> para poner sus datos y su foto.'+'</div>';return}
- el.innerHTML=L.map(function(p){return '<div class="pl" data-id="'+esc(p.id)+'">'+avatar(p)+'<div><b>'+esc(p.full_name)+'</b>'+(S.isStaff&&p.from_family?' <span class="tag o">Alta familia</span>':'')+(p.dia_solicitado?' <span class="tag">'+esc(p.dia_solicitado)+'</span>':'')+(p.prueba?' <span class="tag o">Prueba</span>':'')+'<span class="muted">'+[age(p.birth_date),p.posicion,p.club].filter(Boolean).map(esc).join(' · ')+'</span></div></div>'}).join('');
+ el.innerHTML=L.map(function(p){return '<div class="pl" data-id="'+esc(p.id)+'">'+avatar(p)+'<div><b>'+esc(p.full_name)+'</b>'+(S.isStaff&&p.from_family?' <span class="tag o">Alta familia</span>':'')+(p.dia_solicitado?' <span class="tag">'+esc(p.dia_solicitado)+'</span>':'')+(p.prueba?' <span class="tag o">Prueba</span>':'')+(S.isStaff?(!(p.id in S.insc)?' <span class="tag o">Sin ficha</span>':(S.insc[p.id]==='no'?' <span class="tag o">Imagen: NO</span>':(S.insc[p.id]==='interno'?' <span class="tag">Imagen: interna</span>':''))):'')+'<span class="muted">'+[age(p.birth_date),p.posicion,p.club].filter(Boolean).map(esc).join(' · ')+'</span></div></div>'}).join('');
  el.querySelectorAll('.pl').forEach(function(d){d.onclick=function(){viewPlayer(d.dataset.id)}});
 }
 function viewAddKid(){
@@ -197,16 +198,72 @@ function viewAddKid(){
  '<label>Día de entrenamiento que solicitas (lunes a jueves, 16:15 a 17:30)</label><select id="kD"><option value="">Me da igual</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option></select>'+
  '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="kT" type="checkbox" style="width:auto"> Quiero una clase de prueba</label>'+
  '<label>Foto (opcional, se puede cambiar luego)</label><input id="kF" type="file" accept="image/*">'+
- '<button class="full" type="submit" id="kS">Guardar</button></form></div>';
+ '<h2 style="margin:22px 0 0">Ficha de inscripción</h2>'+fichaFields(null,'k_')+
+ '<button class="full" type="submit" id="kS">Guardar y enviar ficha</button></form></div>';
  app.innerHTML=h;window.scrollTo(0,0);
  $('#back').onclick=function(e){e.preventDefault();viewHome()};
  $('#fKid').onsubmit=function(e){e.preventDefault();
   var b=$('#kS');b.disabled=true;var f=$('#kF').files[0];
   sb.rpc('register_child',{p_name:$('#kN').value.trim(),p_birth:$('#kB').value,p_pos:$('#kP').value,p_club:$('#kC').value.trim(),p_dia:$('#kD').value,p_prueba:$('#kT').checked}).then(function(r){
    if(r.error)throw r.error;var id=r.data;
-   if(f){uploadPhoto({id:id},f,viewPlayer)}else{toast('Guardado');viewPlayer(id)}
+   return sb.from('inscripciones').insert(readFicha('k_',id,true)).then(function(x){
+    if(x.error)throw x.error;
+    if(f){uploadPhoto({id:id},f,viewPlayer)}else{toast('Guardado');viewPlayer(id)}
+   });
   }).catch(function(x){b.disabled=false;fail(x)});
  };
+}
+/* ---------- Ficha de inscripción ---------- */
+var IMG={redes:'Autorizo el uso de fotos y vídeos en redes sociales y material promocional de Meta Uno.',interno:'Autorizo solo grabaciones para la formación interna (análisis del jugador), sin difusión pública.',no:'No autorizo la difusión de imagen.'};
+function fichaFields(F,pre){
+ F=F||{};var v=function(k,d){return esc(F[k]!=null?F[k]:(d||''))};
+ return '<h3 class="sec3">Padre, madre o tutor legal</h3>'+
+ '<label>Nombre y apellidos</label><input id="'+pre+'tut" required value="'+v('tutor_nombre',S.profile&&S.profile.full_name)+'">'+
+ '<label>DNI</label><input id="'+pre+'dni" required value="'+v('tutor_dni')+'">'+
+ '<label>Teléfono</label><input id="'+pre+'tel" type="tel" required value="'+v('tutor_tel')+'">'+
+ '<label>Email</label><input id="'+pre+'ema" type="email" required value="'+v('tutor_email',S.profile&&S.profile.email)+'">'+
+ '<label>Talla de camiseta</label><input id="'+pre+'cam" placeholder="Ej.: 10, 12, S" value="'+v('talla')+'">'+
+ '<label>Modalidad</label><select id="'+pre+'mod">'+['Grupal','Dúo','Individual','Aún no lo sé'].map(function(o){return '<option'+(F.modalidad===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+ '<h3 class="sec3">Información médica</h3>'+
+ '<label>Alergias</label><input id="'+pre+'ale" placeholder="Si no tiene, escribe: ninguna" required value="'+v('alergias')+'">'+
+ '<label>Enfermedades relevantes</label><input id="'+pre+'enf" placeholder="Si no tiene, escribe: ninguna" required value="'+v('enfermedades')+'">'+
+ '<label>Medicación habitual</label><input id="'+pre+'med" placeholder="Si no tiene, escribe: ninguna" required value="'+v('medicacion')+'">'+
+ '<label>Lesiones recientes u observaciones</label><textarea id="'+pre+'les">'+v('lesiones')+'</textarea>'+
+ '<h3 class="sec3">Autorizaciones y consentimientos</h3>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'pat" required'+(F.patria_potestad?' checked':'')+'> Declaro ser el padre, madre o tutor legal del alumno/a y tener la patria potestad. Si el otro progenitor también la tiene, está informado y de acuerdo con esta inscripción y con las autorizaciones que marco.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'sal" required'+(F.consentimiento_salud?' checked':'')+'> <span><b>Datos de salud.</b> Doy mi consentimiento explícito para que Meta Uno trate los datos de salud que he indicado arriba, solo para cuidar del alumno/a y adaptar el entrenamiento. Solo los verán los entrenadores. Puedo retirarlo cuando quiera.</span></label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'eme" required'+(F.autoriza_emergencia?' checked':'')+'> Autorizo a los responsables de Meta Uno a actuar y pedir asistencia médica en caso de emergencia, avisándome lo antes posible.</label>'+
+ '<p style="margin:14px 0 0;font-weight:600">Derechos de imagen (elige una; no es obligatorio autorizar la difusión para inscribirte):</p>'+
+ ['redes','interno','no'].map(function(k){return '<label class="chk"><input type="radio" name="'+pre+'img" value="'+k+'" required'+(F.derechos_imagen===k?' checked':'')+'> '+IMG[k]+'</label>'}).join('')+
+ '<p class="legal" style="margin-top:0">No publicaremos el nombre completo del alumno/a junto a su imagen. Puedes cambiar esta opción cuando quieras desde esta ficha.</p>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'m14"'+(F.acuerdo_mayor14?' checked':'')+'> Marcar solo si el alumno/a tiene 14 años o más: está informado/a y de acuerdo con el uso de sus datos y su imagen.</label>'+
+ '<h3 class="sec3">Normas y firma</h3>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'nor" required'+(F.acepta_normas?' checked':'')+'> Acepto el Código Meta Uno: respeto a entrenadores y compañeros, puntualidad y asistencia, cuidado del material e instalaciones y organización técnica de los grupos.</label>'+
+ '<label class="chk"><input type="checkbox" id="'+pre+'ver" required'+(F.acepta_normas?' checked':'')+'> He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y declaro que los datos son correctos y que el alumno/a está en condiciones de practicar deporte.</label>'+
+ '<label>Firma: escribe tu nombre completo</label><input id="'+pre+'fir" required value="'+v('firma')+'">'+
+ '<p class="legal"><b>Información básica sobre protección de datos.</b> Responsable: Asociación Deportiva Meta Uno (CIF G26600692), Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel. Finalidad: gestionar la inscripción, la seguridad del alumno/a y, si lo autorizas, el uso de su imagen. Base jurídica: ejecución del servicio y tu consentimiento. Destinatarios: proveedores técnicos (Supabase, alojamiento en la UE) y, en emergencia, servicios sanitarios. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad en contacto@metauno.es, y reclamación ante la AEPD. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>';
+}
+function readFicha(pre,pid,isNew){
+ var g=function(k){return ($('#'+pre+k).value||'').trim()},im=document.querySelector('input[name="'+pre+'img"]:checked');
+ var o={player_id:pid,tutor_nombre:g('tut'),tutor_dni:g('dni'),tutor_tel:g('tel'),tutor_email:g('ema'),talla:g('cam')||null,modalidad:$('#'+pre+'mod').value,
+  alergias:g('ale'),enfermedades:g('enf'),medicacion:g('med'),lesiones:g('les')||null,autoriza_emergencia:$('#'+pre+'eme').checked,
+  derechos_imagen:im?im.value:null,patria_potestad:$('#'+pre+'pat').checked,consentimiento_salud:$('#'+pre+'sal').checked,acuerdo_mayor14:$('#'+pre+'m14').checked,version_texto:'v1-2027-01-01',acepta_normas:$('#'+pre+'nor').checked&&$('#'+pre+'ver').checked,firma:g('fir'),updated_at:new Date().toISOString()};
+ if(isNew)o.firmado_en=new Date().toISOString();
+ return o;
+}
+function printFicha(P,F){
+ var w=window.open('','_blank');if(!w){toast('Permite las ventanas emergentes para ver la copia');return}
+ var r=function(l,v){return '<tr><td style="padding:4px 10px 4px 0;color:#555;vertical-align:top">'+l+'</td><td><b>'+esc(v||'—')+'</b></td></tr>'};
+ w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha '+esc(P.full_name)+'</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:20px auto;padding:0 16px;line-height:1.45">'+
+ '<h2 style="margin:0">Meta Uno Academy · Ficha de inscripción</h2><p style="color:#555;margin:4px 0 16px">Asociación Deportiva Meta Uno · CIF G26600692 · Avda. Calvo Sotelo 3, Esc. 2, 3º C, 30130 Beniel</p>'+
+ '<h3>Alumno/a</h3><table>'+r('Nombre',P.full_name)+r('Nacimiento',fdate(P.birth_date))+r('Posición',P.posicion)+r('Club',P.club)+r('Día solicitado',P.dia_solicitado)+r('Modalidad',F.modalidad)+r('Talla',F.talla)+'</table>'+
+ '<h3>Padre, madre o tutor legal</h3><table>'+r('Nombre',F.tutor_nombre)+r('DNI',F.tutor_dni)+r('Teléfono',F.tutor_tel)+r('Email',F.tutor_email)+'</table>'+
+ '<h3>Información médica</h3><table>'+r('Alergias',F.alergias)+r('Enfermedades',F.enfermedades)+r('Medicación',F.medicacion)+r('Lesiones / observaciones',F.lesiones)+'</table>'+
+ '<h3>Consentimientos</h3><ul><li>Patria potestad declarada: '+(F.patria_potestad?'Sí':'No')+'</li><li>Consentimiento explícito para datos de salud: '+(F.consentimiento_salud?'Sí':'No')+'</li><li>Autorización de asistencia médica en emergencia: '+(F.autoriza_emergencia?'Sí':'No')+'</li><li>Derechos de imagen: <b>'+esc(IMG[F.derechos_imagen]||'—')+'</b></li>'+(F.acuerdo_mayor14?'<li>El alumno/a, mayor de 14 años, está informado/a y de acuerdo.</li>':'')+'<li>Código Meta Uno y política de privacidad aceptados: '+(F.acepta_normas?'Sí':'No')+'</li></ul>'+
+ '<p><b>Firma (nombre escrito):</b> '+esc(F.firma)+'<br><b>Fecha de firma:</b> '+fdate(F.firmado_en)+(F.updated_at?' · última actualización: '+fdate(F.updated_at):'')+'<br><span style="color:#555">Versión del texto: '+esc(F.version_texto||'')+'</span></p>'+
+ '<p style="font-size:12px;color:#555">Tratamos estos datos según la política de privacidad disponible en metauno.es/privacidad.html. Derechos y retirada del consentimiento: contacto@metauno.es.</p>'+
+ '<p style="margin-top:20px"><button onclick="window.print()" style="padding:10px 16px">Imprimir / guardar como PDF</button></p></body></html>');
+ w.document.close();
 }
 function newPlayer(){
  var n=prompt('Nombre y apellidos del alumno/a:');if(!n||!n.trim())return;
@@ -232,15 +289,16 @@ function viewPlayer(id){
   sb.from('players').select('*').eq('id',id).single(),
   sb.from('evaluations').select('*').eq('player_id',id).order('eval_date',{ascending:true}),
   sb.from('notes').select('*').eq('player_id',id).order('created_at',{ascending:false}),
-  S.isStaff?sb.from('guardians').select('*').eq('player_id',id).order('email'):Promise.resolve({data:[]})
+  S.isStaff?sb.from('guardians').select('*').eq('player_id',id).order('email'):Promise.resolve({data:[]}),
+  sb.from('inscripciones').select('*').eq('player_id',id).maybeSingle()
  ]).then(function(r){
   r.forEach(function(x){if(x.error)throw x.error});
-  var P=r[0].data,EV=r[1].data||[],NT=r[2].data||[],GD=r[3].data||[];
-  return signed([P.photo_path]).then(function(){drawPlayer(P,EV,NT,GD)});
+  var P=r[0].data,EV=r[1].data||[],NT=r[2].data||[],GD=r[3].data||[],FI=r[4].data||null;
+  return signed([P.photo_path]).then(function(){drawPlayer(P,EV,NT,GD,FI)});
  }).catch(fail);
 }
 var KIND={comentario:'Comentario',dieta:'Dieta',recomendacion:'Recomendación',video:'Vídeo'};
-function drawPlayer(P,EV,NT,GD){
+function drawPlayer(P,EV,NT,GD,FI){
  var st=S.isStaff,h='';
  h+='<p><a href="#" id="back">← Volver</a></p>';
  h+='<div class="card"><div class="row">'+avatar(P,'big')+'<div><h2 style="margin:0">'+esc(P.full_name)+'</h2><div class="muted">'+[age(P.birth_date),P.posicion,P.club].filter(Boolean).map(esc).join(' · ')+'</div>'+((P.dia_solicitado||P.prueba)?'<div class="muted">Día solicitado: <b>'+esc(P.dia_solicitado||'sin preferencia')+'</b>'+(P.prueba?' · <b>Quiere clase de prueba</b>':'')+'</div>':'')+'<button class="sec sm" id="chPhoto" style="margin-top:8px">'+(P.photo_path?'Cambiar foto':'Subir foto')+'</button><input id="fileP" type="file" accept="image/*" class="hide">'+'</div></div></div>';
@@ -251,7 +309,9 @@ function drawPlayer(P,EV,NT,GD){
   '<label>Club al que pertenece</label><input id="dC" value="'+esc(P.club||'')+'">'+
   '<label>Día de entrenamiento solicitado (16:15 a 17:30)</label><select id="dD"><option value="">Me da igual</option>'+['Lunes','Martes','Miércoles','Jueves'].map(function(d){return '<option'+(P.dia_solicitado===d?' selected':'')+'>'+d+'</option>'}).join('')+'</select>'+
   '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="dT" type="checkbox" style="width:auto"'+(P.prueba?' checked':'')+'> Clase de prueba</label>'+
-  '<button class="full" type="submit">Guardar datos</button></form></div>';}
+  '<button class="full" type="submit">Guardar datos</button></form></div>';
+  h+='<div class="card"><h3>Ficha de inscripción y derechos de imagen</h3>'+(FI?'<p class="muted">Firmada el '+fdate(FI.firmado_en)+(FI.updated_at&&String(FI.updated_at).slice(0,10)!==String(FI.firmado_en).slice(0,10)?' · actualizada el '+fdate(FI.updated_at):'')+'. Derechos de imagen: <b>'+esc(IMG[FI.derechos_imagen]||'—')+'</b></p>':'<p class="muted"><b>Falta la ficha de inscripción.</b> Rellénala para completar el alta.</p>')+
+  (FI?'<p><button type="button" class="sec sm" id="prFicha">Ver / imprimir copia</button></p>':'')+'<form id="fFicha">'+fichaFields(FI,'f_')+'<button class="full" type="submit">'+(FI?'Guardar cambios de la ficha':'Guardar ficha')+'</button></form><p class="legal">Para pedir la baja o que borremos los datos, escribe a contacto@metauno.es.</p></div>';}
  if(st){
   h+='<div class="card"><h3>Familias con acceso</h3><p class="muted">Correos de los padres o tutores que pueden ver esta ficha.</p>'+
   GD.map(function(g){return '<div class="row sp" style="margin:6px 0"><span>'+esc(g.email)+'</span><button class="del" data-g="'+esc(g.id)+'">Quitar</button></div>'}).join('')+
@@ -282,6 +342,9 @@ function drawPlayer(P,EV,NT,GD){
  $('#fileP').onchange=function(){var f=this.files[0];if(f)uploadPhoto(P,f)};
  $('#fData').onsubmit=function(e){e.preventDefault();
   sb.from('players').update({full_name:$('#dN').value.trim(),birth_date:$('#dB').value||null,posicion:$('#dP').value||null,club:$('#dC').value.trim()||null,dia_solicitado:$('#dD').value||null,prueba:$('#dT').checked}).eq('id',P.id).then(function(r){if(r.error)throw r.error;toast('Datos guardados');viewPlayer(P.id)}).catch(fail)};
+ if(FI)$('#prFicha').onclick=function(){printFicha(P,FI)};
+ $('#fFicha').onsubmit=function(e){e.preventDefault();
+  sb.from('inscripciones').upsert(readFicha('f_',P.id,!FI),{onConflict:'player_id'}).then(function(r){if(r.error)throw r.error;toast('Ficha guardada');viewPlayer(P.id)}).catch(fail)};
  if(!st)return;
  $('#fG').onsubmit=function(e){e.preventDefault();
   sb.from('guardians').insert({player_id:P.id,email:$('#gE').value.trim().toLowerCase()}).then(function(r){if(r.error)throw r.error;viewPlayer(P.id)}).catch(fail)};
