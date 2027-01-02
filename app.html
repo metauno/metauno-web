@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Meta Uno · App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meta Uno">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Meta Uno","short_name":"Meta Uno","start_url":"https://metauno.es/app.html","scope":"https://metauno.es/","display":"standalone","background_color":"#0b0c10","theme_color":"#0b0c10","icons":[{"src":"https://metauno.es/favicon.png","sizes":"192x192","type":"image/png"}]}'>
+<style>
+:root{--ink:#0b0c10;--navy:#12275f;--blue:#1e3f9e;--orange:#f27a14;--cream:#f6f4ef;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--ink);color:#fff;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;overflow-wrap:break-word}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,12,16,.95);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 8px) 18px 10px;display:flex;align-items:center;gap:12px}
+header img{height:40px;width:auto}
+header b{font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:20px;letter-spacing:.05em}
+header b i{font-style:normal;color:var(--orange)}
+main{padding:calc(env(safe-area-inset-top) + 74px) 18px calc(env(safe-area-inset-bottom) + 96px);max-width:560px;margin:0 auto}
+.tab{display:none;animation:f .25s}
+.tab.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:34px;margin:6px 0 14px}
+h2 em{font-style:normal;color:var(--orange)}
+h3{font-size:22px;margin-bottom:6px}
+.card{background:#151a2e;border:1px solid #232a47;border-radius:18px;padding:18px;margin-bottom:14px}
+.card p{color:#cfd6f0;font-size:15px}
+.hero{background:linear-gradient(160deg,#0e1a45,#1e3f9e);border:0}
+.hero h2{font-size:38px;margin-top:0}
+.btn{display:block;width:100%;text-align:center;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:15px 18px;font-size:17px;font-weight:800;text-decoration:none;margin-top:12px;cursor:pointer;font-family:inherit}
+.btn.g{background:#25d366;color:#06310f}
+.btn.o{background:transparent;border:2px solid #3a4470;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.q{background:#151a2e;border:1px solid #232a47;border-radius:18px;padding:16px 12px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;color:#fff;font-family:inherit}
+.q span{display:block;font-size:30px;margin-bottom:4px}
+.av{border-left:4px solid var(--orange)}
+.av small{color:#8f9acb;font-size:13px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #232a47;font-size:16px}
+.pr:last-child{border:0}
+.pr b{color:var(--orange);font-size:20px}
+.pr small{display:block;color:#8f9acb;font-size:13px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px;color:#dfe5ff}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1.5px solid #2c3558;background:#0e1222;color:#fff;font-size:16px;font-family:inherit}
+textarea{min-height:90px}
+.soon{display:inline-block;background:#2a1f10;color:var(--orange);font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(11,12,16,.96);backdrop-filter:blur(8px);border-top:1px solid #232a47;display:flex;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{flex:1;background:none;border:0;color:#8f9acb;font-size:11px;font-weight:700;padding:6px 2px;cursor:pointer;font-family:inherit}
+nav button span{display:block;font-size:22px;margin-bottom:1px}
+nav button.on{color:var(--orange)}
+.hint{font-size:13px;color:#8f9acb;margin-top:10px}
+#inst{display:none}
+</style></head><body>
+<header><img src="logo.webp" alt="Meta Uno"><b>META <i>UNO</i></b></header>
+<main>
+
+<section class="tab on" id="t-inicio">
+<div class="card hero"><h2>Entrenar.<br>Aprender.<br><em>Evolucionar.</em></h2><p>Tecnificación de porteros y jugadores en grupos muy reducidos. Beniel (Murcia).</p></div>
+<div class="grid">
+<a class="q" href="index.html#contacto"><span>📝</span>Reservar plaza</a>
+<button class="q" data-go="falta"><span>🙋</span>Avisar ausencia</button>
+<button class="q" data-go="avisos"><span>📣</span>Avisos</button>
+<button class="q" data-go="cuotas"><span>💶</span>Cuotas</button>
+</div>
+<div class="card" id="ult"><h3>Último aviso</h3><p>Cargando…</p></div>
+<div class="card"><span class="soon">PRÓXIMAMENTE</span><h3>Seguimiento de tu jugador</h3><p>Evaluación 360, progreso y vídeos de cada jugador, con acceso privado para cada familia.</p></div>
+<div class="card" id="inst"><h3>Instala la app</h3><p id="instTxt"></p></div>
+</section>
+
+<section class="tab" id="t-avisos">
+<h2>Avisos de <em>Meta Uno</em></h2>
+<div id="lista"><div class="card"><p>Cargando…</p></div></div>
+</section>
+
+<section class="tab" id="t-falta">
+<h2>Avisar <em>ausencia</em></h2>
+<div class="card">
+<p>Si tu hijo o hija no puede venir a un entrenamiento, avísanos aquí. Se abrirá WhatsApp con el mensaje ya escrito.</p>
+<form id="fFalta">
+<label for="fj">Nombre del jugador o jugadora</label><input id="fj" required>
+<label for="fd">Día del entrenamiento</label><input id="fd" type="date" required>
+<label for="fm">Motivo (opcional)</label><textarea id="fm"></textarea>
+<button class="btn g" type="submit">Avisar por WhatsApp</button>
+</form></div>
+</section>
+
+<section class="tab" id="t-cuotas">
+<h2>Modalidades y <em>cuotas</em></h2>
+<div class="card"><h3>Jugadores</h3>
+<div class="pr"><div>Grupal<small>6 a 8 jugadores · 75 min/semana</small></div><b>11 €/sesión</b></div>
+<div class="pr"><div>Dúo<small>por jugador</small></div><b>25 €/sesión</b></div>
+<div class="pr"><div>Individual</div><b>35 €/sesión</b></div></div>
+<div class="card"><h3>Porteros</h3>
+<div class="pr"><div>Grupal<small>4 a 6 porteros · 75 min/semana</small></div><b>11 €/sesión</b></div>
+<div class="pr"><div>Dúo<small>por portero</small></div><b>25 €/sesión</b></div>
+<div class="pr"><div>Individual</div><b>35 €/sesión</b></div></div>
+<div class="card"><h3>Cómo se paga</h3><p>Pregúntanos por WhatsApp los datos de pago y te los enviamos. Los cobros dentro de la app llegarán más adelante.</p>
+<a class="btn g" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20consultar%20las%20cuotas%20y%20c%C3%B3mo%20se%20paga" rel="noopener">Consultar por WhatsApp</a></div>
+</section>
+
+<section class="tab" id="t-contacto">
+<h2>Contacto</h2>
+<div class="card"><p><strong>Campo:</strong> Cristian Portugués "Portu", Beniel (Murcia)<br><strong>Horario:</strong> lunes a viernes por la tarde<br><strong>Instagram:</strong> @metaunoacademy</p>
+<a class="btn g" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
+<a class="btn o" href="mailto:contacto@metauno.es">contacto@metauno.es</a>
+<a class="btn o" href="https://www.instagram.com/metaunoacademy" rel="noopener">Instagram</a>
+<a class="btn o" href="index.html">Ver la web</a></div>
+</section>
+
+</main>
+<nav>
+<button class="on" data-go="inicio"><span>🏠</span>Inicio</button>
+<button data-go="avisos"><span>📣</span>Avisos</button>
+<button data-go="falta"><span>🙋</span>Ausencia</button>
+<button data-go="cuotas"><span>💶</span>Cuotas</button>
+<button data-go="contacto"><span>💬</span>Contacto</button>
+</nav>
+<script>
+(function(){
+function go(n){
+document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.id==='t-'+n)});
+document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===n)});
+window.scrollTo(0,0);
+try{history.replaceState(null,'','#'+n)}catch(e){}
+}
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}
+});
+var h=(location.hash||'').slice(1);if(h&&document.getElementById('t-'+h))go(h);
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function fecha(s){var d=new Date(s+'T12:00:00');return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}
+fetch('avisos.json?v='+Date.now()).then(function(r){return r.json()}).then(function(a){
+a=(a||[]).slice().sort(function(x,y){return String(y.fecha).localeCompare(String(x.fecha))});
+var L=document.getElementById('lista'),U=document.getElementById('ult');
+if(!a.length){L.innerHTML='<div class="card"><p>No hay avisos por ahora.</p></div>';U.innerHTML='<h3>Último aviso</h3><p>No hay avisos por ahora.</p>';return}
+L.innerHTML=a.map(function(x){return '<div class="card av"><small>'+esc(fecha(x.fecha))+'</small><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.texto)+'</p></div>'}).join('');
+var x=a[0];U.className='card av';U.innerHTML='<small>'+esc(fecha(x.fecha))+'</small><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.texto)+'</p>';
+}).catch(function(){
+document.getElementById('lista').innerHTML='<div class="card"><p>No se han podido cargar los avisos. Revisa tu conexión.</p></div>';
+document.getElementById('ult').innerHTML='<h3>Último aviso</h3><p>No se ha podido cargar.</p>';
+});
+
+document.getElementById('fFalta').addEventListener('submit',function(e){
+e.preventDefault();
+var j=document.getElementById('fj').value.trim(),d=document.getElementById('fd').value,m=document.getElementById('fm').value.trim();
+var t='Hola, aviso de ausencia en Meta Uno.\nJugador/a: '+j+'\nDía: '+fecha(d)+(m?'\nMotivo: '+m:'');
+location.href='https://wa.me/34612248481?text='+encodeURIComponent(t);
+});
+
+var standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(!standalone){
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var c=document.getElementById('inst');c.style.display='block';
+document.getElementById('instTxt').innerHTML=ios?
+'En Safari pulsa el botón <strong>Compartir</strong> (cuadrado con flecha) y elige <strong>Añadir a pantalla de inicio</strong>.':
+'En Chrome pulsa los <strong>tres puntos</strong> y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.';
+}
+})();
+</script>
+</body></html>
