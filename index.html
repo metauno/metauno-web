@@ -325,12 +325,36 @@ h2{margin-bottom:12px}
 .hero .kicker,.hero h1{text-shadow:0 2px 10px rgba(0,0,0,.7)}
 @media(max-width:900px){.hero{min-height:372px!important;padding-top:272px!important;padding-bottom:22px!important;background-position:-48px 80px!important;background-size:auto 262px!important;background-color:#09102c!important}.hero{background-image:linear-gradient(180deg,rgba(7,8,12,.5) 0,rgba(7,8,12,0) 26%,rgba(7,8,12,0) 58%,rgba(9,16,44,1) 84%),url(foto-portada.jpg)!important}}
 @media(min-width:901px){.hero{min-height:520px!important;padding-top:300px!important}}
+
+/* novedades */
+.nov{background:var(--navy);color:#fff;border-bottom:3px solid var(--orange)}
+.nov summary{list-style:none;cursor:pointer;position:relative}
+.nov summary::-webkit-details-marker{display:none}
+.nov summary .wrap{display:flex;flex-direction:column;gap:2px;padding-top:12px;padding-bottom:12px;padding-right:46px;position:relative}
+.nov summary .wrap:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:30px;font-weight:700;line-height:1}
+.nov[open] summary .wrap:after{content:"–"}
+.nov .nt{font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;letter-spacing:.03em;display:flex;align-items:center;gap:9px}
+.nov .dot{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(242,122,20,.7);animation:np 1.8s infinite}
+@keyframes np{70%{box-shadow:0 0 0 9px rgba(242,122,20,0)}100%{box-shadow:0 0 0 0 rgba(242,122,20,0)}}
+.nov .ns{font-size:14px;color:#c9d3f2;font-weight:600}
+.nov>.wrap{padding-top:4px;padding-bottom:22px}
+.nov .ng{display:grid;grid-template-columns:1fr;gap:14px}
+.nov article{background:#fff;color:var(--ink);border-radius:14px;border-left:6px solid var(--orange);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.nov .tg{align-self:flex-start;background:var(--orange);color:#fff;font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:4px 10px;border-radius:999px}
+.nov .cu{font-weight:700;font-size:14px;color:var(--blue)}
+.nov h3{font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;font-size:24px;line-height:1.1;color:var(--navy);margin:0}
+.nov p{margin:0;line-height:1.5;font-size:16px}
+.nov .btn{align-self:flex-start;margin-top:6px}
+@media(min-width:901px){.nov summary .wrap{flex-direction:row;align-items:baseline;gap:18px}.nov .ng{grid-template-columns:repeat(2,1fr);gap:18px}}
+nav.menu a.nvl{color:#fff}
+nav.menu a.nvl:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:6px;vertical-align:middle}
+@media(max-width:900px){.fwa{width:44px!important;height:44px!important;font-size:22px!important;right:10px!important;bottom:14px!important;opacity:.88}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span class="bn"><i>META <b>UNO</b> <em>ACADEMY</em></i></span></a>
 <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav.menu').classList.toggle('open')">☰</button>
 <nav class="menu" onclick="this.classList.remove('open')">
-<a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
+<a class="nvl" href="#novedades">Novedades</a><a href="#precios">Precios</a><a href="#quienes">Quiénes somos</a><a href="#porteros">Porteros</a><a href="#metodo">Metodología</a><a href="#faq">Preguntas</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
 <a class="wa" href="https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Meta%20Uno" rel="noopener">WhatsApp</a>
 </nav><a class="fam" href="intranet.html">🔒 <span>Acceso</span> familias</a></div></header>
 
@@ -341,6 +365,7 @@ h2{margin-bottom:12px}
 <p class="lead">Tecnificación de porteros y jugadores en grupos muy reducidos, con corrección individual en cada sesión.</p>
 <div class="btns"><a class="btn o" href="#inscripcion">Inscríbete</a><a class="btn g" href="#contacto">Tengo dudas</a></div></div>
 </div></div>
+<details class="nov" id="novedades"><summary><div class="wrap"><span class="nt"><i class="dot"></i>Novedades</span><span class="ns" id="ns"></span></div></summary><div class="wrap"><div class="ng" id="ng"></div></div></details>
 <section class="pt" id="precios"><div class="wrap">
 <h2>Precios y <em>qué incluye</em></h2>
 <p class="sub">Una sesión semanal de 75 minutos. Mismos precios para jugadores y para porteros.</p>
@@ -439,4 +464,22 @@ h2{margin-bottom:12px}
 <script>(function(){function o(){if(location.hash==='#inscripcion'){var d=document.getElementById('inscripcion');if(d)d.open=true}}addEventListener('hashchange',o);o()})();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#inscripcion"]');if(a){var d=document.getElementById('inscripcion');if(d)d.open=true}});</script>
 <script>(function(){var els=[document.getElementById('kk'),document.querySelector('.hero h1')].filter(Boolean);function fit(){els.forEach(function(k){k.style.removeProperty('font-size');var pc=getComputedStyle(k.parentNode),w=k.parentNode.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight),fs=parseFloat(getComputedStyle(k).fontSize);while(Math.max(k.scrollWidth,k.getBoundingClientRect().width)>w&&fs>9){fs-=.5;k.style.setProperty('font-size',fs+'px','important')}})}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
+<script>(function(){var FB=[
+  {
+    "etiqueta": "Torneo",
+    "cuando": "11, 12 y 13 de junio de 2027",
+    "titulo": "Imperium Cup 2027",
+    "texto": "Meta Uno compite en torneos durante la temporada y ya tenemos confirmada la Imperium Cup. El torneo tiene coste de inscripción y de equipación; en cuanto estén cerrados, los detalles se publicarán aquí y en el acceso de familias.",
+    "boton": "Quiero más información",
+    "url": "https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Imperium%20Cup%202027"
+  },
+  {
+    "etiqueta": "Abierto",
+    "cuando": "Porteros y jugadores 2016 y 2017",
+    "titulo": "Proceso de selección abierto",
+    "texto": "Seleccionamos porteros y jugadores nacidos en 2016 y 2017 para la Imperium Cup. La selección se hace primero entre los alumnos activos de Meta Uno y, si faltan plazas, se abre a niños de fuera.",
+    "boton": "Quiero participar",
+    "url": "https://wa.me/34612248481?text=Hola%2C%20quiero%20participar%20en%20el%20proceso%20de%20selecci%C3%B3n%20de%20Meta%20Uno"
+  }
+];function ok(u){return /^(https:\/\/|mailto:|#|[a-z0-9_.-]+\.html)/i.test(u||'')}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}function draw(list){var g=document.getElementById('ng'),n=document.getElementById('novedades');if(!g||!list||!list.length){if(n)n.style.display='none';return}n.style.display='';var t=document.getElementById('ns');if(t)t.textContent=list.map(function(a){return a.titulo}).join(' · ');g.textContent='';list.forEach(function(a){var r=el('article');if(a.etiqueta)r.appendChild(el('span','tg',a.etiqueta));if(a.cuando)r.appendChild(el('div','cu',a.cuando));r.appendChild(el('h3','',a.titulo));r.appendChild(el('p','',a.texto));if(a.boton&&ok(a.url)){var b=el('a','btn o',a.boton);b.href=a.url;if(/^https:/i.test(a.url)){b.rel='noopener'}r.appendChild(b)}g.appendChild(r)})}function op(){var n=document.getElementById('novedades');if(n&&location.hash==='#novedades')n.open=true}addEventListener('hashchange',op);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#novedades"]');if(a){var n=document.getElementById('novedades');if(n)n.open=true}});op();draw(FB);try{fetch('novedades.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d))draw(d)}).catch(function(){})}catch(e){}})();</script>
 </body></html>
