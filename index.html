@@ -12,13 +12,13 @@
 :root{--ink:#0b0c10;--navy:#12275f;--blue:#1e3f9e;--orange:#f27a14;--cream:#f6f4ef;--w:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--w);line-height:1.55;overflow-x:hidden}
-h1,h2,h3,.d{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;overflow-wrap:break-word;word-break:normal}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--w);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.d{font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;overflow-wrap:break-word;word-break:normal}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,12,16,.92);backdrop-filter:blur(8px)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:88px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:22px;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:OswaldM,"Arial Narrow",sans-serif;font-size:22px;letter-spacing:.04em}
 .brand img{height:72px;width:auto;margin:-2px 0}
 .brand b{color:var(--orange);font-weight:400}
 nav.menu{display:flex;gap:16px;align-items:center}
@@ -74,7 +74,7 @@ h2 em{font-style:normal;color:var(--orange)}
 .card:hover{transform:translateY(-8px)}
 .card.top{background:var(--orange);color:#fff}
 .card h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
-.card .p{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:38px;color:var(--orange);margin:6px 0 12px}
+.card .p{font-family:OswaldM,"Arial Narrow",sans-serif;font-size:38px;color:var(--orange);margin:6px 0 12px}
 .card .p small{font-size:16px}
 .card.top .p{color:#fff}
 .card .m{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;opacity:.75}
@@ -89,13 +89,13 @@ h2 em{font-style:normal;color:var(--orange)}
 .why{background:var(--ink);color:#fff}
 .why .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .why .it{background:#171a24;border-radius:18px;padding:26px}
-.why .it .n{font-family:Impact,sans-serif;color:var(--orange);font-size:48px}
+.why .it .n{font-family:OswaldM,"Arial Narrow",sans-serif;color:var(--orange);font-size:48px}
 .why h3{font-size:26px;margin:4px 0 6px}
 .why p{color:#c3c9dd;font-size:15px}
 .method{background:var(--cream)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
 .steps div{background:#fff;border-radius:16px;padding:26px 22px;counter-increment:s;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.steps div:before{content:"0" counter(s);font-family:Impact,sans-serif;font-size:44px;color:var(--orange);display:block;margin-bottom:6px}
+.steps div:before{content:"0" counter(s);font-family:OswaldM,"Arial Narrow",sans-serif;font-size:44px;color:var(--orange);display:block;margin-bottom:6px}
 .steps h3{font-size:clamp(20px,2vw,26px);color:var(--navy);margin-bottom:6px}
 .faq details{border-bottom:2px solid #e9e9e9;padding:20px 0}
 .faq summary{cursor:pointer;font-weight:800;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:14px}
@@ -144,10 +144,10 @@ footer a{color:#fff}
 table.pt-t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;min-width:520px}
 .pt-t th,.pt-t td{padding:13px 10px;text-align:center;font-size:15px;border-bottom:1px solid #e6e9f2}
 .pt-t th:first-child,.pt-t td:first-child{text-align:left;padding-left:16px;font-weight:700;width:34%}
-.pt-t thead th{background:#0b0c10;color:#fff;font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.03em;border:0}
+.pt-t thead th{background:#0b0c10;color:#fff;font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.03em;border:0}
 .pt-t thead th:last-child{background:var(--orange)}
 .pt-t tr.pr td{background:#fff7ef}
-.pt-t tr.pr td b{display:block;font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:30px;color:var(--orange);line-height:1}
+.pt-t tr.pr td b{display:block;font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:400;font-size:30px;color:var(--orange);line-height:1}
 .pt-t tr.pr td small{display:block;font-size:12px;color:#666;margin-top:3px}
 .pt-t tr:last-child td{border-bottom:0}
 .ck{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#22b455;color:#fff;font-weight:900;font-size:16px;line-height:1}
@@ -185,7 +185,7 @@ table.pt-t{table-layout:fixed;min-width:0;width:100%}
 .bn i{font-style:normal;display:block;font-size:34px;letter-spacing:.02em;transform:skewX(-9deg);transform-origin:left bottom;text-shadow:0 2px 0 rgba(0,0,0,.6);white-space:nowrap}
 .bn i b{color:var(--orange);font-weight:400}
 .bn i em{font-style:normal;color:#fff}
-.bn small{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#aab6e6;margin-top:6px;white-space:nowrap}
+.bn small{font-family:OswaldM,"Arial Narrow",sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#aab6e6;margin-top:6px;white-space:nowrap}
 .hero{padding-top:128px}
 @media(max-width:900px){.hero{padding:108px 0 22px}.hero .kicker{display:block!important;font-size:12.5px;line-height:1.35;margin-bottom:12px;letter-spacing:.1em}}
 @media(max-width:560px){header.top .wrap{height:80px}.brand img{height:64px}.bn i{font-size:25px}.bn small{font-size:9.5px;letter-spacing:.14em;margin-top:5px}nav.menu{top:80px}.hero{padding-top:100px}html{scroll-padding-top:88px}}
@@ -202,7 +202,7 @@ nav.menu a{white-space:nowrap}
 header.top .wrap{max-width:1280px}
 .bn i{font-size:var(--B)!important;white-space:normal}
 .bn{max-width:100%}
-.hero .kicker{font-family:Impact,"Arial Narrow Bold",sans-serif!important;font-weight:400!important;font-size:var(--B)!important;letter-spacing:.02em!important;line-height:1.05!important;margin-bottom:14px!important}
+.hero .kicker{font-family:OswaldM,"Arial Narrow",sans-serif!important;font-weight:400!important;font-size:var(--B)!important;letter-spacing:.02em!important;line-height:1.05!important;margin-bottom:14px!important}
 .hero h1{font-size:calc(var(--B)*.86)!important}
 .hero .wrap{grid-template-columns:1fr!important}
 .hero .lead{display:block!important;max-width:640px;font-size:18px}
@@ -245,7 +245,7 @@ h2{margin-bottom:12px}
 .tabs details[open]{border-color:var(--orange)}
 .tabs summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;gap:2px;position:relative;padding-right:32px}
 .tabs summary::-webkit-details-marker{display:none}
-.tabs summary span{font-family:Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
+.tabs summary span{font-family:OswaldM,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
 .tabs summary em{font-style:normal;font-size:12.5px;color:#666;font-weight:700}
 .tabs summary:after{content:"+";position:absolute;right:12px;top:10px;color:var(--orange);font-size:26px;font-weight:700;line-height:1}
 .tabs details[open] summary:after{content:"\2013"}
@@ -257,7 +257,7 @@ h2{margin-bottom:12px}
 .insd{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;border:2px solid var(--orange);margin-top:10px}
 .insd summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;position:relative;padding-right:34px}
 .insd summary::-webkit-details-marker{display:none}
-.insd summary span{font-family:Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
+.insd summary span{font-family:OswaldM,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:22px;color:var(--navy);letter-spacing:.02em}
 .insd summary em{font-style:normal;font-size:12.5px;color:#666;font-weight:700}
 .insd summary:after{content:"+";position:absolute;right:12px;top:10px;color:var(--orange);font-size:26px;font-weight:700;line-height:1}
 .insd[open] summary:after{content:"\2013"}
@@ -287,6 +287,37 @@ h2{margin-bottom:12px}
 .fwa{width:46px;height:46px;font-size:22px;right:12px;bottom:14px;opacity:.92}
 @media(max-width:560px){.pt-t th:first-child,.pt-t td:first-child{width:27%}.tx.nw{font-size:10.5px;letter-spacing:-.1px}}
 .spec .g4>*{min-width:0}.spec .it{overflow-wrap:anywhere}.spec h3{overflow-wrap:anywhere}@media(max-width:400px){.spec h3{font-size:15px}.spec .it{padding:12px 10px}}
+.hero .kicker{color:#fff!important}
+
+/* portada centrada: título en una fila + lema pequeño */
+.hero .in{text-align:center}
+.hero .kicker{color:#fff!important;white-space:nowrap;text-align:center;margin-bottom:10px!important}
+.hero .kicker span{color:var(--orange)}
+.hero h1{font-size:clamp(15px,3.4vw,26px)!important;letter-spacing:.14em;color:#dfe5f7;white-space:nowrap}
+.hero h1 i{font-style:normal;color:#8d9bc9;margin:0 .35em}
+.hero h1 span{color:var(--orange)}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .btns{justify-content:center}
+
+/* portada v4: título blanco + lema en cápsula */
+@font-face{font-family:"OswaldM";src:url(oswald-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"BarlowC";src:url(barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+.hero .kicker{font-family:OswaldM,"Arial Narrow",OswaldM,"Arial Narrow",sans-serif!important;font-weight:600!important;font-size:34px!important;letter-spacing:.01em!important;color:#fff!important;margin-bottom:14px!important;text-transform:uppercase}
+.hero h1{display:inline-block;font-family:BarlowC,"Arial Narrow",OswaldM,"Arial Narrow",sans-serif!important;font-weight:700!important;font-size:17px!important;letter-spacing:.22em!important;color:#fff!important;border:1.5px solid var(--orange);border-radius:999px;padding:8px 18px 7px}
+.hero h1 i{color:rgba(255,255,255,.55)!important;margin:0 .35em!important}
+
+/* fotos */
+.hero{background:linear-gradient(160deg,rgba(7,8,12,.82) 0%,rgba(14,26,69,.80) 62%,rgba(30,63,158,.72) 120%),url(foto-portada.jpg) center 35%/cover no-repeat!important}
+.gal{padding:34px 0 10px;background:var(--cream)}
+.gal h2{font-size:clamp(26px,4vw,40px);margin-bottom:14px}
+.gal .g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#0b0c10}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:OswaldM,"Arial Narrow",sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+@media(min-width:901px){.gal .g{grid-template-columns:repeat(4,1fr);gap:14px}.gal figcaption{font-size:15px}}
+@media(min-width:901px){.bn i{font-size:27px!important;letter-spacing:0!important}nav.menu{gap:13px}}
+@media(min-width:1300px){.bn i{font-size:30px!important}nav.menu{gap:18px}}
+@media(min-width:901px) and (max-width:1180px){nav.menu{display:none;position:absolute;top:88px;left:0;right:0;background:#0b0c10;flex-direction:column;padding:18px 22px;gap:16px;align-items:flex-start}nav.menu.open{display:flex}.burger{display:block;order:3}.fam{margin-left:auto}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><img src="logo.webp" alt="Escudo Meta Uno"><span class="bn"><i>META <b>UNO</b> <em>ACADEMY</em></i></span></a>
@@ -298,8 +329,8 @@ h2{margin-bottom:12px}
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
-<div class="in"><div class="kicker">Academia de tecnificación de fútbol</div>
-<h1>Entrenar. <br>Aprender. <br><span>Evolucionar.</span></h1>
+<div class="in"><div class="kicker" id="kk">Academia de tecnificación de fútbol</div>
+<h1>Entrenar <i>–</i> Aprender <i>–</i> Evolucionar</h1>
 <p class="lead">Tecnificación de porteros y jugadores en grupos muy reducidos, con corrección individual en cada sesión.</p>
 <div class="btns"><a class="btn o" href="#inscripcion">Inscríbete</a><a class="btn g" href="#contacto">Tengo dudas</a></div></div>
 </div></div>
@@ -350,6 +381,13 @@ h2{margin-bottom:12px}
 <div class="it"><div class="ic">💙</div><h3>Inclusión</h3><p>Entrenamientos adaptados para que todos puedan participar.</p></div>
 </div></div></section>
 
+<section class="gal" id="entrenamos"><div class="wrap"><h2>Así <em>entrenamos</em></h2>
+<div class="g">
+<figure><img src="foto-porteros-1.jpg" alt="Sesión de tecnificación de porteros en Meta Uno" loading="lazy"><figcaption>Porteros</figcaption></figure>
+<figure><img src="foto-jugadores-1.jpg" alt="Entrenamiento de jugador con conos y piquetas" loading="lazy"><figcaption>Jugadores</figcaption></figure>
+<figure><img src="foto-porteros-2.jpg" alt="Portero parando con entrenador" loading="lazy"><figcaption>Grupos reducidos</figcaption></figure>
+<figure><img src="foto-jugadores-2.jpg" alt="Jugador trabajando en movimiento" loading="lazy"><figcaption>Corrección individual</figcaption></figure>
+</div></div></section>
 <section id="porteros"><div class="wrap gk">
 <div class="big"><div class="d">Porteros<br><b>con programa propio</b></div><p style="margin-top:18px;color:#c9d3f0">Grupos de 4 a 6 porteros, organizados por edad, nivel y necesidades técnicas. También en dúo e individual.</p></div>
 <div><h2 style="font-size:clamp(34px,5vw,58px)">Qué <em>entrenamos</em></h2>
@@ -393,4 +431,5 @@ h2{margin-bottom:12px}
 <script>(function(){var d=document.querySelectorAll('#tabs details');d.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})})})();</script>
 <script>(function(){function o(){if(location.hash==='#inscripcion'){var d=document.getElementById('inscripcion');if(d)d.open=true}}addEventListener('hashchange',o);o()})();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#inscripcion"]');if(a){var d=document.getElementById('inscripcion');if(d)d.open=true}});</script>
+<script>(function(){var els=[document.getElementById('kk'),document.querySelector('.hero h1')].filter(Boolean);function fit(){els.forEach(function(k){k.style.removeProperty('font-size');var w=k.parentNode.clientWidth,fs=parseFloat(getComputedStyle(k).fontSize);while(k.scrollWidth>w+1&&fs>10){fs-=.5;k.style.setProperty('font-size',fs+'px','important')}})}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
 </body></html>
