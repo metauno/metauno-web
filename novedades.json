@@ -1,11 +1,13 @@
 [
   {
     "etiqueta": "Torneo",
-    "cuando": "11, 12 y 13 de junio de 2027",
+    "cuando": "11, 12 y 13 de junio de 2027 · Vega Baja (Alicante)",
     "titulo": "Imperium Cup 2027",
     "texto": "Meta Uno compite en torneos durante la temporada y ya tenemos confirmada la Imperium Cup. El torneo tiene coste de inscripción y de equipación; en cuanto estén cerrados, los detalles se publicarán aquí y en el acceso de familias.",
     "boton": "Quiero más información",
-    "url": "https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Imperium%20Cup%202027"
+    "url": "https://wa.me/34612248481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Imperium%20Cup%202027",
+    "imagen": "imperium-cup.png",
+    "imagenAlt": "Logo de la Imperium Cup"
   },
   {
     "etiqueta": "Abierto",
