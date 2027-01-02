@@ -303,7 +303,7 @@ h2{margin-bottom:12px}
 @font-face{font-family:"OswaldM";src:url(oswald-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"BarlowC";src:url(barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 .hero .kicker{font-family:OswaldM,"Arial Narrow",OswaldM,"Arial Narrow",sans-serif!important;font-weight:600!important;font-size:34px!important;letter-spacing:.01em!important;color:#fff!important;margin-bottom:14px!important;text-transform:uppercase}
-.hero h1{display:inline-block;font-family:BarlowC,"Arial Narrow",OswaldM,"Arial Narrow",sans-serif!important;font-weight:700!important;font-size:17px!important;letter-spacing:.22em!important;color:#fff!important;border:1.5px solid var(--orange);border-radius:999px;padding:8px 18px 7px}
+.hero h1{max-width:100%;box-sizing:border-box;display:inline-block;font-family:BarlowC,"Arial Narrow",OswaldM,"Arial Narrow",sans-serif!important;font-weight:700!important;font-size:17px!important;letter-spacing:.22em!important;color:#fff!important;border:1.5px solid var(--orange);border-radius:999px;padding:8px 18px 7px}
 .hero h1 i{color:rgba(255,255,255,.55)!important;margin:0 .35em!important}
 
 /* fotos */
@@ -438,5 +438,5 @@ h2{margin-bottom:12px}
 <script>(function(){var d=document.querySelectorAll('#tabs details');d.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})})})();</script>
 <script>(function(){function o(){if(location.hash==='#inscripcion'){var d=document.getElementById('inscripcion');if(d)d.open=true}}addEventListener('hashchange',o);o()})();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#inscripcion"]');if(a){var d=document.getElementById('inscripcion');if(d)d.open=true}});</script>
-<script>(function(){var els=[document.getElementById('kk'),document.querySelector('.hero h1')].filter(Boolean);function fit(){els.forEach(function(k){k.style.removeProperty('font-size');var w=k.parentNode.clientWidth,fs=parseFloat(getComputedStyle(k).fontSize);while(k.scrollWidth>w+1&&fs>10){fs-=.5;k.style.setProperty('font-size',fs+'px','important')}})}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
+<script>(function(){var els=[document.getElementById('kk'),document.querySelector('.hero h1')].filter(Boolean);function fit(){els.forEach(function(k){k.style.removeProperty('font-size');var pc=getComputedStyle(k.parentNode),w=k.parentNode.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight),fs=parseFloat(getComputedStyle(k).fontSize);while(Math.max(k.scrollWidth,k.getBoundingClientRect().width)>w&&fs>9){fs-=.5;k.style.setProperty('font-size',fs+'px','important')}})}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
 </body></html>
